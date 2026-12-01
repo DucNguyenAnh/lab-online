@@ -86,7 +86,23 @@ export function OhmLawLab() {
     setTarget(randomTargetCurrent(12 / computeResistance(4, 7, 100)));
   }
 
-  const brightness = Math.min(1, current / 0.25);
+  // Log scale: with resistors ranging from a few ohms to megaohms, current can
+  // span micro-amps to amps, so a linear brightness scale is either always
+  // ~0 (typical kΩ resistors) or always maxed out (low-ohm resistors). A log
+  // scale keeps the bulb visibly responsive across that whole range, maxing
+  // out right at the overload threshold.
+  const BRIGHTNESS_FLOOR_AMPS = 0.00005; // 50 µA reads as "off"
+  const brightness =
+    current <= 0
+      ? 0
+      : Math.min(
+          1,
+          Math.max(
+            0,
+            (Math.log10(current) - Math.log10(BRIGHTNESS_FLOOR_AMPS)) /
+              (Math.log10(MAX_SAFE_AMPS) - Math.log10(BRIGHTNESS_FLOOR_AMPS))
+          )
+        );
   const nearOverload = !burnt && current > MAX_SAFE_AMPS * 0.75;
   const flowActive = voltage > 0.05;
   const flowDuration = Math.min(3, Math.max(0.2, 0.05 / Math.max(current, 0.0005)));
@@ -215,14 +231,26 @@ export function OhmLawLab() {
               <span
                 className={cn(
                   "relative flex size-full items-center justify-center rounded-full border-2 border-[#211d35] shadow-[2px_2px_0px_#211d35]",
-                  burnt ? "bg-[#211d35]" : "bg-white",
+                  burnt
+                    ? "bg-[#211d35]"
+                    : brightness > 0.6
+                      ? "bg-[#fde68a]"
+                      : brightness > 0.25
+                        ? "bg-[#fef3c7]"
+                        : "bg-white",
                   nearOverload && "lab-flicker-warn"
                 )}
-                style={!burnt ? { boxShadow: `0 0 ${brightness * 24}px ${brightness * 10}px rgba(245,158,11,${brightness * 0.6})` } : undefined}
+                style={
+                  !burnt
+                    ? {
+                        boxShadow: `2px 2px 0px #211d35, 0 0 ${10 + brightness * 26}px ${3 + brightness * 12}px rgba(250,204,21,${0.3 + brightness * 0.5})`,
+                      }
+                    : undefined
+                }
               >
                 <Lightbulb
                   className={cn("size-6", burnt ? "text-[#5b5568]" : "text-[#f59e0b]")}
-                  style={!burnt ? { opacity: 0.4 + brightness * 0.6 } : undefined}
+                  style={!burnt ? { opacity: 0.5 + brightness * 0.5 } : undefined}
                 />
                 {burnt && (
                   <span className="lab-flicker-fast absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border-2 border-[#211d35] bg-[#dc2626]">

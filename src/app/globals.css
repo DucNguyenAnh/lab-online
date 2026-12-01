@@ -209,6 +209,20 @@
   50% { opacity: 0.55; filter: brightness(1.4); }
 }
 
+.lab-current-flow {
+  animation-name: current-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.lab-flicker-fast {
+  animation: flicker-fast 0.35s ease-in-out infinite;
+}
+
+.lab-flicker-warn {
+  animation: flicker-warn 0.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lab-current-flow,
   .lab-flicker-fast,
