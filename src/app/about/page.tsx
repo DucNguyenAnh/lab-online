@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Sparkles, CircleDot, Award } from "lucide-react";
+import { ArrowLeft, Sparkles, CircleDot, Award, GraduationCap } from "lucide-react";
 import { Navbar } from "@/components/sites/lab-online/navbar";
 import { Footer } from "@/components/sites/lab-online/footer";
 
@@ -64,6 +64,11 @@ export default function AboutPage() {
                 PHẠM THỊ TUYẾT SƯƠNG
               </h1>
               <p className="mt-1 text-lg font-bold text-[#4f46e5]">Giáo viên Công nghệ</p>
+
+              <div className="mt-3 inline-flex items-center gap-2 rounded-xl border-2 border-[#211d35] bg-white px-3.5 py-2 text-xs font-semibold text-[#211d35]">
+                <GraduationCap className="size-4 shrink-0 text-[#f59e0b]" />
+                Trường THPT Hoàng Diệu – Thành phố Đà Nẵng
+              </div>
 
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5b5568]">
                 Phụ trách xây dựng nội dung và bài thực hành cho Lab Online, đồng hành cùng học
