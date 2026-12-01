@@ -27,7 +27,7 @@ export const tiers: Tier[] = [
       {
         icon: "bolt",
         title: "Bài 8: Hệ thống điện trong gia đình",
-        subtitle: "Công nghệ 8 • Đã có bài thực hành",
+        subtitle: "Công nghệ - Điện tử 12 • Đã có bài thực hành",
         iconBg: "bg-[#4f46e5]",
         blocks: [
           {

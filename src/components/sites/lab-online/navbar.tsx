@@ -32,7 +32,7 @@ export function Navbar() {
             <span className="flex items-center gap-1.5">
               <span className="text-[15px] font-extrabold text-[#211d35] sm:text-[17px]">Lab Online</span>
               <span className="rounded-full border-2 border-[#211d35] bg-[#211d35] px-1.5 py-0.5 text-[10px] font-black text-[#f9a8d4]">
-                THCS
+                THPT
               </span>
             </span>
             <span className="mt-0.5 hidden truncate font-mono text-[10px] font-medium text-[#8a8396] sm:block">

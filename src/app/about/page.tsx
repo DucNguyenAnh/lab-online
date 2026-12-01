@@ -15,7 +15,7 @@ const badges = [
 ];
 
 const focusAreas = [
-  "Công nghệ 8 — Hệ thống điện trong gia đình",
+  "Công nghệ - Điện tử 12 — Hệ thống điện trong gia đình",
   "Thiết kế sơ đồ nguyên lí & sơ đồ lắp đặt",
   "Xây dựng bài thực hành trực tuyến cho học sinh",
 ];

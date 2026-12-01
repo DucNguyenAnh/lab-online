@@ -11,8 +11,8 @@ export const practices: Practice[] = [
   {
     slug: "mach-dien-cau-thang",
     title: "Mạch điện cầu thang",
-    subject: "Công nghệ",
-    grade: "Lớp 8",
+    subject: "Công nghệ - Điện tử",
+    grade: "Lớp 12",
     summary:
       "Tự tay nối dây Nguồn, Aptomat, 2 công tắc 3 cực và bóng đèn trên bảng mạch ảo. Cấp nguồn để kiểm tra mạch chạy đúng, hoặc phát hiện chập mạch khi lắp sai.",
     status: "ready",
