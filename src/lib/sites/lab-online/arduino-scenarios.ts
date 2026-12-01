@@ -1,0 +1,306 @@
+// Scenario definitions (fixed virtual wiring + starter code) and the
+// heuristic pass/fail checkers for the Arduino programming practice.
+// The "hardware" is fixed per scenario (like a real wired breadboard) —
+// students only write the sketch, which is the point of the reference
+// site's "Lập trình Arduino" category.
+
+export type ComponentKind = "led" | "button" | "pir" | "buzzer";
+
+export interface BoardComponent {
+  kind: ComponentKind;
+  pin: number;
+  label: string;
+  color?: string; // for LEDs
+}
+
+export interface PinEvent {
+  pin: number;
+  value: number;
+  t: number;
+}
+
+export interface CheckItem {
+  id: string;
+  label: string;
+  passed: boolean;
+  detail?: string;
+  /** false for informational/bonus rows that shouldn't block an "all done" state. */
+  required?: boolean;
+}
+
+export function checklistComplete(items: CheckItem[]): boolean {
+  const required = items.filter((i) => i.required !== false);
+  return required.length > 0 && required.every((i) => i.passed);
+}
+
+export interface ArduinoScenario {
+  id: string;
+  title: string;
+  shortLabel: string;
+  summary: string;
+  components: BoardComponent[];
+  starterCode: string;
+  instructions: string[];
+  hasChecker: boolean;
+}
+
+export const BLINK_SCENARIO: ArduinoScenario = {
+  id: "blink",
+  title: "Khởi động — Nhấp nháy LED",
+  shortLabel: "Nhấp nháy LED",
+  summary:
+    "Bài kinh điển đầu tiên của mọi người học Arduino: làm một chiếc đèn LED nhấp nháy bật/tắt liên tục.",
+  components: [{ kind: "led", pin: 13, label: "LED chân 13", color: "#f59e0b" }],
+  starterCode: `void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(500);
+  digitalWrite(13, LOW);
+  delay(500);
+}
+`,
+  instructions: [
+    "pinMode(13, OUTPUT) báo cho Arduino biết chân 13 dùng để xuất tín hiệu điều khiển LED.",
+    "digitalWrite(13, HIGH) cấp điện cho LED (sáng), LOW ngắt điện (tắt).",
+    "delay(500) tạm dừng chương trình 500 mili-giây (0.5 giây) trước khi chạy lệnh tiếp theo.",
+    "Thử đổi 500 thành 100 hoặc 2000 rồi bấm Chạy lại để thấy tốc độ nhấp nháy thay đổi.",
+  ],
+  hasChecker: false,
+};
+
+export const TRAFFIC_SCENARIO: ArduinoScenario = {
+  id: "traffic",
+  title: "Điều khiển đèn giao thông",
+  shortLabel: "Đèn giao thông",
+  summary:
+    "Lập trình chu kỳ Đỏ – Xanh – Vàng của một cột đèn giao thông bằng 3 LED, đúng nguyên tắc không bao giờ để đèn đỏ và xanh cùng sáng.",
+  components: [
+    { kind: "led", pin: 10, label: "LED Đỏ — chân 10", color: "#dc2626" },
+    { kind: "led", pin: 11, label: "LED Vàng — chân 11", color: "#f59e0b" },
+    { kind: "led", pin: 12, label: "LED Xanh — chân 12", color: "#16a34a" },
+  ],
+  starterCode: `int red = 10;
+int yellow = 11;
+int green = 12;
+
+void setup() {
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+}
+
+void loop() {
+  // Đỏ dừng lại
+  digitalWrite(red, HIGH);
+  delay(2000);
+  digitalWrite(red, LOW);
+
+  // Xanh được đi
+  digitalWrite(green, HIGH);
+  delay(2000);
+  digitalWrite(green, LOW);
+
+  // Vàng chuẩn bị chuyển pha (nên ngắn hơn đỏ & xanh)
+  digitalWrite(yellow, HIGH);
+  delay(500);
+  digitalWrite(yellow, LOW);
+}
+`,
+  instructions: [
+    "3 đèn LED đã được nối sẵn vào chân 10 (Đỏ), 11 (Vàng), 12 (Xanh) — bạn chỉ cần viết đúng mã lệnh.",
+    "Quy tắc an toàn giao thông: Đỏ và Xanh không bao giờ được sáng cùng lúc.",
+    "Đèn Vàng chỉ báo hiệu chuyển pha nên thời gian sáng phải ngắn hơn Đỏ và Xanh rõ rệt.",
+    "Hãy thử thêm biến đếm số chu kỳ và in ra Serial Monitor bằng Serial.println().",
+  ],
+  hasChecker: true,
+};
+
+export const PIR_SCENARIO: ArduinoScenario = {
+  id: "pir",
+  title: "Cảm biến chuyển động PIR",
+  shortLabel: "Cảm biến PIR",
+  summary:
+    "Đọc tín hiệu từ cảm biến thân nhiệt hồng ngoại PIR để tự động bật đèn khi có người đi qua, giống hệ thống đèn hành lang cảm biến chuyển động.",
+  components: [
+    { kind: "pir", pin: 2, label: "Cảm biến PIR — chân 2" },
+    { kind: "led", pin: 8, label: "LED chiếu sáng — chân 8", color: "#fde68a" },
+  ],
+  starterCode: `int pirPin = 2;
+int ledPin = 8;
+
+void setup() {
+  pinMode(pirPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int motion = digitalRead(pirPin);
+  if (motion == HIGH) {
+    digitalWrite(ledPin, HIGH);
+    Serial.println("Phat hien chuyen dong!");
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+  delay(100);
+}
+`,
+  instructions: [
+    "Cảm biến PIR gắn ở chân 2 (ngõ vào), LED chiếu sáng gắn ở chân 8 (ngõ ra).",
+    "Bấm nút \"Giả lập chuyển động\" bên dưới bảng mạch để mô phỏng có người đi ngang qua cảm biến.",
+    "Mục tiêu cơ bản: LED bật ngay khi có chuyển động, tắt khi hết chuyển động.",
+    "Nâng cao (thử thách thêm): dùng millis() để LED vẫn sáng thêm vài giây sau khi hết chuyển động, giống đèn cảm biến hành lang thật — tránh đèn tắt/bật chớp nhoáng khi người đi chậm.",
+  ],
+  hasChecker: true,
+};
+
+export const ARDUINO_SCENARIOS: ArduinoScenario[] = [BLINK_SCENARIO, TRAFFIC_SCENARIO, PIR_SCENARIO];
+
+export function getScenario(id: string): ArduinoScenario {
+  return ARDUINO_SCENARIOS.find((s) => s.id === id) ?? BLINK_SCENARIO;
+}
+
+// ---------- Checkers ----------
+
+function onIntervals(events: PinEvent[], pin: number, endT: number): { start: number; end: number }[] {
+  const pinEvents = events.filter((e) => e.pin === pin).sort((a, b) => a.t - b.t);
+  const intervals: { start: number; end: number }[] = [];
+  let openAt: number | null = null;
+  for (const e of pinEvents) {
+    if (e.value === 1 && openAt === null) openAt = e.t;
+    else if (e.value === 0 && openAt !== null) {
+      intervals.push({ start: openAt, end: e.t });
+      openAt = null;
+    }
+  }
+  if (openAt !== null) intervals.push({ start: openAt, end: endT });
+  return intervals;
+}
+
+function avgDuration(intervals: { start: number; end: number }[]): number {
+  if (intervals.length === 0) return 0;
+  return intervals.reduce((sum, i) => sum + (i.end - i.start), 0) / intervals.length;
+}
+
+function overlaps(a: { start: number; end: number }[], b: { start: number; end: number }[]): boolean {
+  for (const ia of a) {
+    for (const ib of b) {
+      if (ia.start < ib.end && ib.start < ia.end) return true;
+    }
+  }
+  return false;
+}
+
+export function checkTraffic(events: PinEvent[], nowMs: number): CheckItem[] {
+  const scenario = TRAFFIC_SCENARIO;
+  const redPin = scenario.components[0].pin;
+  const yellowPin = scenario.components[1].pin;
+  const greenPin = scenario.components[2].pin;
+
+  const redOn = onIntervals(events, redPin, nowMs);
+  const yellowOn = onIntervals(events, yellowPin, nowMs);
+  const greenOn = onIntervals(events, greenPin, nowMs);
+
+  const enoughData = redOn.length >= 1 && greenOn.length >= 1 && nowMs > 1500;
+
+  if (!enoughData) {
+    return [
+      {
+        id: "data",
+        label: "Đang thu thập dữ liệu — hãy để mạch chạy thêm vài giây...",
+        passed: false,
+        required: false,
+      },
+    ];
+  }
+
+  const allLit = redOn.length > 0 && yellowOn.length > 0 && greenOn.length > 0;
+  const noOverlap = !overlaps(redOn, greenOn);
+  const redAvg = avgDuration(redOn);
+  const yellowAvg = avgDuration(yellowOn);
+  const greenAvg = avgDuration(greenOn);
+  const yellowShorter = yellowOn.length > 0 && yellowAvg < redAvg && yellowAvg < greenAvg;
+
+  return [
+    {
+      id: "all-lit",
+      label: "Cả 3 đèn Đỏ – Vàng – Xanh đều được bật sáng",
+      passed: allLit,
+      detail: allLit ? undefined : "Thiếu một màu đèn chưa từng sáng lên.",
+    },
+    {
+      id: "no-overlap",
+      label: "Đèn Đỏ và Xanh không bao giờ sáng cùng lúc",
+      passed: noOverlap,
+      detail: noOverlap ? undefined : "Phát hiện thời điểm Đỏ và Xanh cùng sáng — rất nguy hiểm!",
+    },
+    {
+      id: "yellow-short",
+      label: "Đèn Vàng sáng ngắn hơn Đỏ và Xanh",
+      passed: yellowShorter,
+      detail: yellowShorter
+        ? undefined
+        : `Vàng đang sáng trung bình ${Math.round(yellowAvg)}ms — nên ngắn hơn Đỏ (${Math.round(redAvg)}ms) và Xanh (${Math.round(greenAvg)}ms).`,
+    },
+  ];
+}
+
+export interface PirCheckState {
+  lastMotionOnAt: number | null;
+  lastMotionOffAt: number | null;
+}
+
+export function checkPir(events: PinEvent[], nowMs: number, state: PirCheckState): CheckItem[] {
+  const ledPin = PIR_SCENARIO.components[1].pin;
+  const ledEvents = events.filter((e) => e.pin === ledPin).sort((a, b) => a.t - b.t);
+
+  const items: CheckItem[] = [];
+
+  if (state.lastMotionOnAt === null) {
+    items.push({
+      id: "start",
+      label: "Bấm \"Giả lập chuyển động\" để bắt đầu kiểm tra",
+      passed: false,
+      required: false,
+    });
+    return items;
+  }
+
+  const litAfterMotion = ledEvents.find((e) => e.value === 1 && e.t >= state.lastMotionOnAt!);
+  const respondedFast = litAfterMotion !== undefined && litAfterMotion.t - state.lastMotionOnAt! <= 1500;
+  items.push({
+    id: "led-on",
+    label: "LED bật sáng khi phát hiện chuyển động",
+    passed: respondedFast,
+    detail: respondedFast
+      ? undefined
+      : "Chưa thấy LED bật — kiểm tra digitalRead(pirPin) và điều kiện if trong loop().",
+  });
+
+  if (state.lastMotionOffAt !== null) {
+    const offAfterStop = ledEvents.find((e) => e.value === 0 && e.t >= state.lastMotionOffAt!);
+    const turnsOff = offAfterStop !== undefined;
+    items.push({
+      id: "led-off",
+      label: "LED tắt sau khi hết chuyển động",
+      passed: turnsOff,
+      detail: turnsOff ? undefined : "LED vẫn sáng mãi dù đã tắt chuyển động — kiểm tra lại nhánh else.",
+    });
+
+    if (turnsOff && offAfterStop) {
+      const holdMs = offAfterStop.t - state.lastMotionOffAt;
+      items.push({
+        id: "hold-bonus",
+        label: "🌟 Nâng cao: đèn giữ sáng thêm một lúc sau khi hết chuyển động (giống đèn thật)",
+        passed: holdMs >= 800,
+        required: false,
+        detail: holdMs >= 800 ? `Giữ sáng thêm ${Math.round(holdMs)}ms` : "Hiện LED tắt gần như ngay lập tức — thử dùng millis() để giữ đèn sáng thêm vài giây.",
+      });
+    }
+  }
+
+  return items;
+}

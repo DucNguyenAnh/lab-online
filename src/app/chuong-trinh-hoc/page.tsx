@@ -48,7 +48,7 @@ export default function CurriculumPage() {
                 </div>
               </div>
               <div className="rounded-xl border-2 border-[#211d35] bg-[#eef2ff] px-5 py-3 text-center">
-                <div className="text-xl font-extrabold text-[#4f46e5]">3</div>
+                <div className="text-xl font-extrabold text-[#4f46e5]">4</div>
                 <div className="text-[11px] font-semibold text-[#5b5568]">
                   Bài thực hành đã sẵn sàng
                 </div>
@@ -110,6 +110,13 @@ export default function CurriculumPage() {
             >
               <FlaskConical className="size-4" />
               Vào thực hành: Điện tử số &amp; Cổng logic
+            </Link>
+            <Link
+              href="/labs/lap-trinh-arduino"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#211d35] bg-[#60a5fa] px-5 py-3 text-sm font-bold text-[#211d35] shadow-[3px_3px_0px_#211d35] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#211d35]"
+            >
+              <FlaskConical className="size-4" />
+              Vào thực hành: Lập trình Arduino
             </Link>
           </div>
         </div>

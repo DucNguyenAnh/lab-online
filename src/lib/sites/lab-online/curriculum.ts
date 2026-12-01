@@ -123,6 +123,27 @@ export const tiers: Tier[] = [
           },
         ],
       },
+      {
+        icon: "cpu",
+        title: "Lập trình Arduino",
+        subtitle: "Công nghệ - Tin học 12 • Đã có bài thực hành",
+        iconBg: "bg-[#2563eb]",
+        blocks: [
+          {
+            label: "Mục tiêu bài học",
+            tone: "highlight",
+            items: [
+              "Viết chương trình Arduino với setup(), loop() và các hàm vào/ra số",
+              "Lập trình điều khiển đèn giao thông và cảm biến chuyển động PIR",
+            ],
+          },
+          {
+            label: "Trạng thái",
+            tone: "stat",
+            items: ["Có trình mô phỏng chạy mã thật ngay trên trình duyệt"],
+          },
+        ],
+      },
     ],
   },
 ];

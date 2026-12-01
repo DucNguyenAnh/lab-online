@@ -35,6 +35,15 @@ export const practices: Practice[] = [
       "Tương tác với các cổng AND, OR, NOT, NAND, NOR, XOR qua bảng chân trị trực quan, sau đó tự ghép nhiều cổng lại thành một mạch điện tử số hoàn chỉnh trong phần thực hành tổng.",
     status: "ready",
   },
+  {
+    slug: "lap-trinh-arduino",
+    title: "Lập trình Arduino",
+    subject: "Công nghệ - Tin học",
+    grade: "Lớp 12",
+    summary:
+      "Viết mã Arduino thật (setup/loop, digitalWrite, digitalRead, delay, Serial…) và chạy mô phỏng ngay trên trình duyệt qua 3 bài: nhấp nháy LED, điều khiển đèn giao thông và cảm biến chuyển động PIR.",
+    status: "ready",
+  },
 ];
 
 export function getPracticeBySlug(slug: string): Practice | undefined {
