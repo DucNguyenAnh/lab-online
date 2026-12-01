@@ -1,30 +1,12 @@
 import Link from "next/link";
-import {
-  BookOpen,
-  Sparkles,
-  FlaskConical,
-  ArrowRight,
-  Zap,
-  Cog,
-  Atom,
-  Sigma,
-  CircuitBoard,
-  Lightbulb,
-} from "lucide-react";
+import { BookOpen, Sparkles, FlaskConical, ArrowRight, Zap } from "lucide-react";
 import { Navbar } from "@/components/sites/lab-online/navbar";
 import { Footer } from "@/components/sites/lab-online/footer";
 import { Marquee } from "@/components/sites/lab-online/marquee";
 import { MagneticLink } from "@/components/sites/lab-online/magnetic-link";
+import { HeroBackground } from "@/components/sites/lab-online/hero-background";
 import { lessons } from "@/lib/sites/lab-online/lessons";
 import { practices } from "@/lib/sites/lab-online/practices";
-
-const floatIcons = [
-  { icon: Cog, label: "Công nghệ", iconBg: "#4f46e5" },
-  { icon: Atom, label: "Vật lý", iconBg: "#0ea5e9" },
-  { icon: CircuitBoard, label: "Mạch điện", iconBg: "#16a34a" },
-  { icon: Sigma, label: "Toán học", iconBg: "#a855f7" },
-  { icon: Lightbulb, label: "Sáng tạo", iconBg: "#f59e0b" },
-];
 
 export default function Home() {
   const lesson = lessons[0];
@@ -35,8 +17,9 @@ export default function Home() {
       <Navbar />
 
       <main className="flex-1">
-        <section className="bg-dot-grid">
-          <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-24">
+        <section className="relative bg-dot-grid">
+          <HeroBackground />
+          <div className="relative mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-24">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#211d35] bg-[#fef3c7] px-4 py-1.5 text-xs font-bold text-[#211d35] shadow-[2px_2px_0px_#211d35]">
               <Sparkles className="size-3.5" />
               Nền tảng bài học &amp; thực hành Công nghệ dành cho học sinh
@@ -67,22 +50,6 @@ export default function Home() {
                 Vào thực hành
               </MagneticLink>
             </div>
-          </div>
-        </section>
-
-        <section className="overflow-hidden border-y-2 border-[#211d35] bg-white">
-          <div className="mx-auto flex max-w-4xl flex-wrap items-start justify-center gap-x-10 gap-y-6 px-4 py-10 sm:px-6">
-            {floatIcons.map(({ icon: Icon, label, iconBg }, i) => (
-              <div key={label} className="flex flex-col items-center gap-2">
-                <span
-                  className="lab-float-icon flex size-14 items-center justify-center rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]"
-                  style={{ backgroundColor: iconBg, animationDelay: `${i * 0.3}s` }}
-                >
-                  <Icon className="size-7 text-white" />
-                </span>
-                <span className="text-xs font-bold text-[#5b5568]">{label}</span>
-              </div>
-            ))}
           </div>
         </section>
 

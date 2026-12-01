@@ -171,6 +171,22 @@
   animation: lab-float 3.4s ease-in-out infinite;
 }
 
+@keyframes lab-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.lab-float-formula {
+  display: inline-block;
+  animation: lab-bob 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-float-formula {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lab-float-icon {
     animation: none;
