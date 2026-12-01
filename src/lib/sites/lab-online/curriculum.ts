@@ -1,0 +1,95 @@
+export interface TierBlock {
+  label: string;
+  items: string[];
+  tone?: "default" | "highlight" | "stat";
+}
+
+export interface TierBox {
+  icon: string;
+  title: string;
+  subtitle: string;
+  iconBg: string;
+  blocks: TierBlock[];
+}
+
+export interface Tier {
+  title: string;
+  headerBg: string;
+  boxes: TierBox[];
+}
+
+/** Cấu trúc chương trình thực hành của Lab Online, theo các mạch nội dung môn Công nghệ. */
+export const tiers: Tier[] = [
+  {
+    title: "ĐIỆN – ĐIỆN TỬ",
+    headerBg: "bg-[#dbeafe]",
+    boxes: [
+      {
+        icon: "bolt",
+        title: "Bài 8: Hệ thống điện trong gia đình",
+        subtitle: "Công nghệ 8 • Đã có bài thực hành",
+        iconBg: "bg-[#5294ff]",
+        blocks: [
+          {
+            label: "Mục tiêu bài học",
+            tone: "highlight",
+            items: [
+              "Vẽ và mô tả cấu trúc chung của hệ thống điện trong gia đình",
+              "Vẽ sơ đồ nguyên lí và sơ đồ lắp đặt của hệ thống điện",
+            ],
+          },
+          {
+            label: "Trạng thái",
+            tone: "stat",
+            items: ["1/1 bài thực hành sẵn sàng", "Có sơ đồ minh hoạ tương tác"],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "CƠ KHÍ",
+    headerBg: "bg-[#f3e8ff]",
+    boxes: [
+      {
+        icon: "tool",
+        title: "Truyền và biến đổi chuyển động",
+        subtitle: "Đang biên soạn",
+        iconBg: "bg-[#a855f7]",
+        blocks: [
+          { label: "Lộ trình", items: ["Dự kiến bổ sung trong học kì tới"] },
+        ],
+      },
+    ],
+  },
+  {
+    title: "NÔNG NGHIỆP & MÔI TRƯỜNG",
+    headerBg: "bg-[#ffedd5]",
+    boxes: [
+      {
+        icon: "leaf",
+        title: "Kĩ thuật trồng trọt",
+        subtitle: "Đang biên soạn",
+        iconBg: "bg-[#f97316]",
+        blocks: [
+          { label: "Lộ trình", items: ["Dự kiến bổ sung trong học kì tới"] },
+        ],
+      },
+    ],
+  },
+  {
+    title: "CÔNG NGHỆ THÔNG TIN",
+    headerBg: "bg-[#fce7f3]",
+    boxes: [
+      {
+        icon: "cpu",
+        title: "Thiết kế mạch logic cơ bản",
+        subtitle: "Đang biên soạn",
+        iconBg: "bg-[#ec4899]",
+        blocks: [
+          { label: "Lộ trình", items: ["Dự kiến bổ sung trong học kì tới"] },
+        ],
+      },
+    ],
+  },
+];

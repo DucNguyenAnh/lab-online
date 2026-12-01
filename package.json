@@ -1,25 +1,21 @@
 {
-  "name": "ai-website-clone-template",
-  "version": "0.6.2",
+  "name": "lab-online",
+  "version": "0.1.0",
   "private": true,
-  "description": "Clone any website into a clean, modern Next.js codebase using AI coding agents",
-  "author": "JCodesMore",
+  "description": "Nen tang bai hoc & thuc hanh mon Cong nghe cho hoc sinh THCS",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JCodesMore/ai-website-cloner-template.git"
+    "url": "https://github.com/DucNguyenAnh/lab-online.git"
   },
-  "homepage": "https://github.com/JCodesMore/ai-website-cloner-template",
+  "homepage": "https://github.com/DucNguyenAnh/lab-online",
   "bugs": {
-    "url": "https://github.com/JCodesMore/ai-website-cloner-template/issues"
+    "url": "https://github.com/DucNguyenAnh/lab-online/issues"
   },
   "keywords": [
-    "claude-code",
-    "website-clone",
-    "reverse-engineering",
     "nextjs",
-    "ai",
-    "template",
+    "education",
+    "cong-nghe",
     "tailwindcss",
     "shadcn-ui"
   ],
