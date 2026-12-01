@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { SequencePuzzle } from "@/components/sites/lab-online/games/sequence-puzzle";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -81,7 +83,21 @@ export function Bai7Content() {
         Mạng điện hạ áp dùng trong sinh hoạt có sơ đồ bao gồm: trạm biến áp hạ áp, tủ điện phân
         phối tổng, tủ điện phân phối khu vực (nhánh), dây cáp dẫn điện.
       </P>
-      <ul className="mt-2 space-y-2.5">
+
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-7-tram-bien-ap-ha-ap.jpg")}
+          alt="Máy biến áp hạ áp lắp trên cột điện"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Máy biến áp hạ áp lắp trên cột điện, hạ điện áp xuống mức sử dụng trong sinh hoạt trước
+          khi cấp cho khu dân cư. Nguồn: Wikimedia Commons (Glogger, CC BY-SA 3.0).
+        </figcaption>
+      </figure>
+
+      <ul className="mt-5 space-y-2.5">
         <Bullet label="a) Trạm biến áp">
           sử dụng máy biến áp hạ áp, có đầu vào lấy điện từ lưới điện phân phối (thường là đường
           trung áp 22 kV hoặc 35 kV), đầu ra là điện hạ áp ba pha, bốn dây có mức điện áp
@@ -118,6 +134,19 @@ export function Bai7Content() {
           hạ áp.
         </Bullet>
       </ul>
+
+      <div className="mt-6">
+        <SequencePuzzle
+          title="Sắp xếp sơ đồ mạng điện hạ áp sinh hoạt"
+          instructions="Kéo hoặc bấm để sắp xếp đúng thứ tự cấp điện, từ trạm biến áp đến hộ gia đình."
+          items={[
+            { id: "tram-bien-ap", label: "Trạm biến áp hạ áp (380/220 V)" },
+            { id: "tu-tong", label: "Tủ điện phân phối tổng" },
+            { id: "tu-khu-vuc", label: "Tủ điện phân phối khu vực (nhánh)" },
+            { id: "day-cap", label: "Đường cáp điện đến hộ gia đình" },
+          ]}
+        />
+      </div>
 
       <SectionHeading>II — Thông số kĩ thuật của mạng điện hạ áp dùng trong sinh hoạt</SectionHeading>
       <ul className="mt-2 space-y-2.5">

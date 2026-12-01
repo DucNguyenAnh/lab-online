@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { MatchGame } from "@/components/sites/lab-online/games/match-game";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -44,6 +46,19 @@ export function Bai2Content() {
         kĩ thuật điện rất đa dạng, gắn với 5 nhóm công việc chủ yếu: thiết kế điện, sản xuất và chế
         tạo thiết bị điện, lắp đặt điện, vận hành điện, và bảo dưỡng – sửa chữa điện.
       </P>
+
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-2-tho-dien-lam-viec.jpg")}
+          alt="Thợ điện đang sửa chữa động cơ điện"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Một thợ điện đang sửa chữa động cơ điện — công việc thuộc nhóm bảo dưỡng, sửa chữa điện.
+          Nguồn: Wikimedia Commons (U.S. Navy, ảnh thuộc phạm vi công cộng).
+        </figcaption>
+      </figure>
 
       <div className="mt-5">
         <Callout variant="kham-pha">
@@ -183,6 +198,40 @@ export function Bai2Content() {
         vận hành mạng điện trong các toà nhà, cơ quan, xí nghiệp, mạng điện công nghiệp, mạng điện
         chiếu sáng đô thị.
       </P>
+
+      <div className="mt-6">
+        <MatchGame
+          title="Ghép nhóm nghề với môi trường làm việc"
+          instructions="Kéo (hoặc bấm chọn) tên nhóm nghề bên trái khớp với môi trường làm việc phù hợp bên phải."
+          items={[
+            {
+              id: "thiet-ke",
+              left: "Thiết kế điện",
+              right: "Phòng kĩ thuật của công ti tư vấn, thiết kế điện; viện nghiên cứu",
+            },
+            {
+              id: "san-xuat",
+              left: "Sản xuất, chế tạo thiết bị điện",
+              right: "Nhà máy, xưởng sản xuất mô tơ, máy phát điện, máy biến áp",
+            },
+            {
+              id: "lap-dat",
+              left: "Lắp đặt điện",
+              right: "Hiện trường thi công, công ti xây lắp công trình điện",
+            },
+            {
+              id: "van-hanh",
+              left: "Vận hành điện",
+              right: "Phòng điều hành, quản lí điện của công ti điện lực",
+            },
+            {
+              id: "bao-duong",
+              left: "Bảo dưỡng và sửa chữa điện",
+              right: "Công ti dịch vụ bảo dưỡng, sửa chữa điện; công ti vận hành lưới điện",
+            },
+          ]}
+        />
+      </div>
 
       <SectionHeading>Luyện tập</SectionHeading>
       <P>

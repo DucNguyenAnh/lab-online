@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { EnergyCalculator } from "@/components/sites/lab-online/games/energy-calculator";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -82,6 +84,24 @@ export function Bai12Content() {
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-12-den-led.jpg")}
+          alt="Đèn LED bên cạnh đèn sợi đốt tương đương"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Đèn LED (trái) bên cạnh bóng đèn sợi đốt tương đương (phải) — đèn LED tiêu thụ điện năng
+          ít hơn nhiều để tạo ra cùng một độ sáng. Nguồn: Wikimedia Commons (Dalekmeat, phạm vi
+          công cộng).
+        </figcaption>
+      </figure>
+
+      <div className="mt-6">
+        <EnergyCalculator />
       </div>
 
       <SubHeading>1. Trong thiết kế</SubHeading>

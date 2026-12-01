@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { SequencePuzzle } from "@/components/sites/lab-online/games/sequence-puzzle";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -81,6 +83,19 @@ export function Bai4Content() {
         </ul>
       </div>
 
+      <div className="mt-6">
+        <SequencePuzzle
+          title="Sắp xếp đúng thứ tự hệ thống điện quốc gia"
+          instructions="Kéo (hoặc bấm chọn) các thẻ vào đúng thứ tự, từ nguồn điện đến tải tiêu thụ."
+          items={[
+            { id: "nguon", label: "Nguồn điện (nhà máy điện)" },
+            { id: "truyen-tai", label: "Lưới điện truyền tải" },
+            { id: "phan-phoi", label: "Lưới điện phân phối" },
+            { id: "tai", label: "Tải tiêu thụ" },
+          ]}
+        />
+      </div>
+
       <SectionHeading>II — Vai trò của các thành phần trong hệ thống điện quốc gia</SectionHeading>
 
       <SubHeading>1. Nguồn điện</SubHeading>
@@ -107,6 +122,19 @@ export function Bai4Content() {
           chính đến tải tiêu thụ.
         </Bullet>
       </ul>
+
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-4-duong-day-truyen-tai.jpg")}
+          alt="Đường dây truyền tải điện cao áp"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Đường dây truyền tải điện cao áp — thành phần đưa điện năng đi xa từ nhà máy điện đến các
+          khu vực tiêu thụ. Nguồn: Wikimedia Commons (Varistor60, CC BY-SA 4.0).
+        </figcaption>
+      </figure>
 
       <p className="mt-6 text-xs font-bold text-[#5b5568]">a) Cấp điện áp của lưới điện</p>
       <P>Lưới điện có nhiều cấp điện áp khác nhau:</P>

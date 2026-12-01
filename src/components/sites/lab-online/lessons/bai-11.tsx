@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { MiniQuiz } from "@/components/sites/lab-online/games/mini-quiz";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -46,6 +48,19 @@ export function Bai11Content() {
           hiện điều gì khi gặp biển báo này?
         </Callout>
       </div>
+
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-11-bien-bao-nguy-hiem-dien.jpg")}
+          alt="Biển cảnh báo nguy hiểm điện"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Biển cảnh báo nguy hiểm điện — khi gặp biển này cần tránh xa khu vực và không tự ý tiếp
+          cận. Nguồn: Wikimedia Commons (ProjectManhattan, CC BY-SA 3.0).
+        </figcaption>
+      </figure>
 
       <P>
         An toàn điện là những quy định, quy tắc và kĩ năng cần thiết trong thiết kế, sử dụng và
@@ -179,6 +194,66 @@ export function Bai11Content() {
           điện.
         </Bullet>
       </ul>
+
+      <div className="mt-6">
+        <MiniQuiz
+          title="Kiểm tra nhanh: Em có đang an toàn điện không?"
+          questions={[
+            {
+              id: "q1",
+              question: "Loại aptomat nào giúp chống giật điện khi thiết bị hay đồ dùng điện bị rò điện?",
+              options: [
+                { id: "a", text: "Aptomat chỉ cắt khi quá tải hoặc ngắn mạch" },
+                { id: "b", text: "Aptomat có thêm chức năng bảo vệ khi có dòng điện rò" },
+                { id: "c", text: "Cầu chì thường" },
+                { id: "d", text: "Ổ cắm ba chấu" },
+              ],
+              correctId: "b",
+              explanation:
+                "Aptomat có thêm chức năng bảo vệ khi có dòng điện rò giúp chống giật điện cho người sử dụng khi thiết bị hay đồ dùng điện bị rò điện.",
+            },
+            {
+              id: "q2",
+              question: "Khi tay còn ướt hoặc đang đi chân trần trên nền ẩm ướt, em có nên chạm vào đồ dùng điện không?",
+              options: [
+                { id: "a", text: "Có, vì nước sạch không dẫn điện" },
+                { id: "b", text: "Không, vì rất dễ bị điện giật" },
+                { id: "c", text: "Chỉ được nếu thiết bị đang tắt nguồn" },
+                { id: "d", text: "Không sao nếu đi dép nhựa" },
+              ],
+              correctId: "b",
+              explanation:
+                "Không chạm đến đồ dùng điện khi tay còn ướt hoặc đi chân trần trên nền ẩm ướt — đây là một biện pháp an toàn quan trọng trong sử dụng điện.",
+            },
+            {
+              id: "q3",
+              question: "Trước khi bảo dưỡng hay sửa chữa thiết bị điện, việc đầu tiên cần làm là gì?",
+              options: [
+                { id: "a", text: "Dùng bút thử điện để kiểm tra nơi có điện, bị rò điện" },
+                { id: "b", text: "Tháo rời thiết bị ngay lập tức" },
+                { id: "c", text: "Lau chùi bề mặt thiết bị" },
+                { id: "d", text: "Không cần kiểm tra gì trước" },
+              ],
+              correctId: "a",
+              explanation:
+                "Trước khi tiến hành bảo dưỡng hay sửa chữa thiết bị điện, cần sử dụng bút thử điện để kiểm tra những nơi có điện, bị rò điện.",
+            },
+            {
+              id: "q4",
+              question: "Khi trời mưa, dông sét, em có nên trú mưa dưới mái hiên trạm biến áp không?",
+              options: [
+                { id: "a", text: "Có, vì mái hiên che mưa rất tốt" },
+                { id: "b", text: "Không, vì đây là nơi không an toàn khi mưa dông" },
+                { id: "c", text: "Chỉ cần đứng cách xa 1 mét" },
+                { id: "d", text: "Không sao nếu đi cùng người lớn" },
+              ],
+              correctId: "b",
+              explanation:
+                "Không trú mưa tại chân cột điện, dưới mái hiên trạm biến áp, gần công trình điện, dưới cây cao khi trời mưa, dông sét.",
+            },
+          ]}
+        />
+      </div>
 
       <SectionHeading>Luyện tập</SectionHeading>
       <ul className="mt-2 space-y-2.5">

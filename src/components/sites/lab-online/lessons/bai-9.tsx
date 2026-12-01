@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { MiniQuiz } from "@/components/sites/lab-online/games/mini-quiz";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -121,6 +123,18 @@ export function Bai9Content() {
       </div>
 
       <SubHeading>3. Aptomat</SubHeading>
+      <figure className="mt-5 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-9-aptomat.jpg")}
+          alt="Các aptomat lắp trong hộp điện"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Các aptomat (cầu dao tự động) với dòng định mức khác nhau (8A, 16A, 20A, 32A) lắp trong
+          hộp điện gia đình. Nguồn: Wikimedia Commons (Bidgee, CC BY-SA 3.0).
+        </figcaption>
+      </figure>
       <P>
         <strong>Chức năng:</strong> Aptomat là thiết bị có chức năng đóng – cắt điện và tự động cắt
         điện để bảo vệ quá tải, ngắn mạch cho mạch điện.
@@ -427,6 +441,55 @@ export function Bai9Content() {
             </Bullet>
           </ul>
         </Callout>
+      </div>
+
+      <div className="mt-6">
+        <MiniQuiz
+          title="Kiểm tra nhanh: Thiết bị điện trong gia đình"
+          questions={[
+            {
+              id: "q1",
+              question:
+                "Bình nước nóng 2 200 W có dòng điện định mức tính toán cho aptomat là Iđm = 12 A. Theo Bảng 9.2, nên chọn loại aptomat nào?",
+              options: [
+                { id: "a", text: "MCB1P/10A" },
+                { id: "b", text: "MCB1P/16A" },
+                { id: "c", text: "MCB1P/20A" },
+                { id: "d", text: "MCB1P/25A" },
+              ],
+              correctId: "b",
+              explanation:
+                "Khi lựa chọn aptomat, nên chọn loại có dòng điện định mức lớn hơn giá trị tính toán được (12 A) — trong Bảng 9.2, loại gần nhất lớn hơn 12 A là 16 A.",
+            },
+            {
+              id: "q2",
+              question: "Công tơ điện cấp chính xác 1 có sai số trong phép đo là bao nhiêu?",
+              options: [
+                { id: "a", text: "2%" },
+                { id: "b", text: "1%" },
+                { id: "c", text: "0,5%" },
+                { id: "d", text: "5%" },
+              ],
+              correctId: "b",
+              explanation:
+                "Công tơ điện gia đình có ba cấp chính xác: cấp 2 (sai số 2%), cấp 1 (sai số 1%) và cấp 0,5 (sai số 0,5%).",
+            },
+            {
+              id: "q3",
+              question:
+                "Thiết bị nào trong mạng điện gia đình có khả năng tự động cắt điện để bảo vệ khi quá tải hoặc ngắn mạch?",
+              options: [
+                { id: "a", text: "Cầu dao điện" },
+                { id: "b", text: "Công tắc điện" },
+                { id: "c", text: "Aptomat" },
+                { id: "d", text: "Ổ cắm điện" },
+              ],
+              correctId: "c",
+              explanation:
+                "Aptomat có chức năng đóng – cắt điện và tự động cắt điện để bảo vệ quá tải, ngắn mạch cho mạch điện; cầu dao chỉ đóng – cắt bằng tay.",
+            },
+          ]}
+        />
       </div>
 
       <SectionHeading>Luyện tập</SectionHeading>

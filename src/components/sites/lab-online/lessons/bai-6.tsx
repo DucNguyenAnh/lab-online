@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { SequencePuzzle } from "@/components/sites/lab-online/games/sequence-puzzle";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -89,6 +91,19 @@ export function Bai6Content() {
         </Bullet>
       </ul>
 
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-6-tu-dien-cong-nghiep.jpg")}
+          alt="Tủ điện phân phối trong cơ sở sản xuất"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Một tủ điện phân phối trong cơ sở sản xuất, chứa các cầu chì/thiết bị bảo vệ cấp điện cho
+          các khu vực khác nhau của xưởng. Nguồn: Wikimedia Commons (Kristoferb, CC BY-SA 3.0).
+        </figcaption>
+      </figure>
+
       <SectionHeading>II — Vai trò của các thiết bị trong mạng điện sản xuất quy mô nhỏ</SectionHeading>
 
       <SubHeading>1. Trạm biến áp</SubHeading>
@@ -134,6 +149,20 @@ export function Bai6Content() {
         Dây cáp điện dẫn điện kết nối các thành phần của mạng điện (từ trạm biến áp đến các tủ
         điện và đến tải).
       </P>
+
+      <div className="mt-6">
+        <SequencePuzzle
+          title="Sắp xếp cấu trúc mạng điện sản xuất quy mô nhỏ"
+          instructions="Sắp xếp các thiết bị theo đúng thứ tự từ nguồn đến tải trong một mạng điện sản xuất quy mô nhỏ."
+          items={[
+            { id: "tram-ha-ap", label: "Trạm hạ áp (trạm biến áp)" },
+            { id: "tu-tong", label: "Tủ điện phân phối tổng" },
+            { id: "tu-nhanh", label: "Tủ điện phân phối nhánh" },
+            { id: "tu-dong-luc", label: "Tủ điện động lực" },
+            { id: "tu-chieu-sang", label: "Tủ điện chiếu sáng" },
+          ]}
+        />
+      </div>
 
       <div className="mt-5">
         <Callout variant="luyen-tap">

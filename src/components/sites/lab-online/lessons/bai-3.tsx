@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { ThreePhaseCalculator } from "@/components/sites/lab-online/games/three-phase-calculator";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -38,6 +40,19 @@ export function Bai3Content() {
           <Bullet>Xác định được các thông số hiệu dụng của mạch điện ba pha đối xứng.</Bullet>
         </ul>
       </Callout>
+
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-3-dong-co-3-pha.jpg")}
+          alt="Động cơ điện xoay chiều ba pha"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Các động cơ điện xoay chiều ba pha trong thực tế — ứng dụng phổ biến nhất của mạch điện
+          ba pha. Nguồn: Wikimedia Commons (Zureks, CC BY-SA 3.0).
+        </figcaption>
+      </figure>
 
       <SectionHeading>I — Dòng điện xoay chiều ba pha</SectionHeading>
 
@@ -150,6 +165,10 @@ export function Bai3Content() {
         <Bullet label="Tải nối hình sao (Y)">Id = Ip và Ud = √3 · Up.</Bullet>
         <Bullet label="Tải nối hình tam giác (Δ)">Id = √3 · Ip và Ud = Up.</Bullet>
       </ul>
+
+      <div className="mt-6">
+        <ThreePhaseCalculator />
+      </div>
 
       <div className="mt-5 rounded-2xl border-2 border-[#211d35] bg-white p-5 shadow-[3px_3px_0px_#211d35]">
         <p className="text-xs font-bold text-[#5b5568]">Ví dụ</p>

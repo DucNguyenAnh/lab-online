@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { MatchGame } from "@/components/sites/lab-online/games/match-game";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -91,6 +93,19 @@ export function Bai5Content() {
         </Bullet>
       </ul>
 
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-5-thuy-dien-hoa-binh.jpg")}
+          alt="Đập thuỷ điện Hoà Bình"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Đập thuỷ điện Hoà Bình trên sông Đà — một trong những nhà máy thuỷ điện lớn của Việt Nam.
+          Nguồn: Wikimedia Commons (CC0, phạm vi công cộng).
+        </figcaption>
+      </figure>
+
       <SubHeading>2. Nhiệt điện</SubHeading>
       <div className="mt-4">
         <Callout variant="kham-pha">
@@ -160,6 +175,19 @@ export function Bai5Content() {
         </Bullet>
       </ul>
 
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-5-dien-gio.jpg")}
+          alt="Trang trại điện gió với nhiều tua-bin"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Một trang trại điện gió — các tua-bin biến động năng của gió thành điện năng. Nguồn:
+          Wikimedia Commons (Chris Lim, CC BY-SA 2.0).
+        </figcaption>
+      </figure>
+
       <SubHeading>5. Điện mặt trời</SubHeading>
       <div className="mt-4">
         <Callout variant="kham-pha">
@@ -182,6 +210,20 @@ export function Bai5Content() {
           dụng.
         </Bullet>
       </ul>
+
+      <div className="mt-6">
+        <MatchGame
+          title="Ghép phương pháp sản xuất điện năng với nguyên lí hoạt động"
+          instructions="Ghép đúng loại nhà máy điện với cách nó tạo ra điện năng."
+          items={[
+            { id: "thuy-dien", left: "Thuỷ điện", right: "Dùng thế năng của nước làm quay turbine máy phát điện" },
+            { id: "nhiet-dien", left: "Nhiệt điện", right: "Đốt nhiên liệu hoá thạch để đun nước tạo hơi áp suất cao làm quay turbine" },
+            { id: "hat-nhan", left: "Điện hạt nhân", right: "Dùng năng lượng từ phản ứng phân hạch để đun nước tạo hơi làm quay turbine" },
+            { id: "dien-gio", left: "Điện gió", right: "Dùng năng lượng gió làm quay turbine của máy phát điện" },
+            { id: "dien-mat-troi", left: "Điện mặt trời", right: "Dùng tế bào quang điện hấp thu ánh sáng, chuyển thành điện một chiều" },
+          ]}
+        />
+      </div>
 
       <div className="mt-5">
         <Callout variant="luyen-tap">

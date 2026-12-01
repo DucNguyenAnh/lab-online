@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { MiniQuiz } from "@/components/sites/lab-online/games/mini-quiz";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -186,6 +188,70 @@ export function Bai1Content() {
           Công nghệ xe điện và các công nghệ pin tích năng là xu thế phát triển trong tương lai.
         </Bullet>
       </ul>
+
+      <figure className="mt-6 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-1-xe-dien-sac-pin.jpg")}
+          alt="Ô tô điện đang sạc tại trạm sạc"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Ô tô điện đang sạc tại trạm sạc nhanh — một ứng dụng thực tế của xu hướng kĩ thuật điện
+          hiện đại. Nguồn: Wikimedia Commons (Jakob Härter / Mariordo, CC BY-SA 2.0).
+        </figcaption>
+      </figure>
+
+      <div className="mt-6">
+        <MiniQuiz
+          title="Kiểm tra nhanh: Kĩ thuật điện"
+          questions={[
+            {
+              id: "q1",
+              question: "Kĩ thuật điện là ngành kĩ thuật liên quan đến những hoạt động nào?",
+              options: [
+                { id: "a", text: "Chỉ nghiên cứu lý thuyết điện từ trường, không có ứng dụng thực tế" },
+                {
+                  id: "b",
+                  text: "Nghiên cứu và ứng dụng công nghệ điện, điện từ vào sản xuất, truyền tải, phân phối và sử dụng điện năng",
+                },
+                { id: "c", text: "Chỉ sửa chữa các thiết bị điện gia dụng bị hỏng" },
+                { id: "d", text: "Chỉ thiết kế kiến trúc cho nhà máy điện" },
+              ],
+              correctId: "b",
+              explanation:
+                "Theo định nghĩa trong bài, kĩ thuật điện là ngành kĩ thuật liên quan đến nghiên cứu và ứng dụng công nghệ điện, điện từ,… vào sản xuất, truyền tải, phân phối và sử dụng điện năng.",
+            },
+            {
+              id: "q2",
+              question:
+                "Định luật nào được Michael Faraday phát hiện năm 1831, là nền tảng cho máy phát điện, động cơ điện và máy biến áp?",
+              options: [
+                { id: "a", text: "Định luật Ohm" },
+                { id: "b", text: "Định luật cảm ứng điện từ" },
+                { id: "c", text: "Định luật Jun – Len-xơ" },
+                { id: "d", text: "Định luật Coulomb" },
+              ],
+              correctId: "b",
+              explanation:
+                "Định luật cảm ứng điện từ (Faraday, 1831) là một trong những định luật quan trọng, được áp dụng vào nguyên tắc hoạt động của máy phát điện, động cơ điện và máy biến áp.",
+            },
+            {
+              id: "q3",
+              question: "Đâu KHÔNG phải là một xu hướng phát triển của kĩ thuật điện được nêu trong bài?",
+              options: [
+                { id: "a", text: "Phát triển lưới điện thông minh" },
+                { id: "b", text: "Phát triển sản xuất điện năng từ nguồn năng lượng tái tạo" },
+                { id: "c", text: "Phát triển công nghệ xe điện và pin tích năng" },
+                { id: "d", text: "Loại bỏ hoàn toàn các nhà máy điện truyền thống trong năm nay" },
+              ],
+              correctId: "d",
+              explanation:
+                "Bài học nêu các xu hướng như năng lượng tái tạo, lưới điện thông minh, vật liệu mới, nhà máy thông minh và xe điện — không có xu hướng nào nói đến việc loại bỏ ngay lập tức các nhà máy điện truyền thống.",
+            },
+          ]}
+        />
+      </div>
 
       <SectionHeading>Luyện tập</SectionHeading>
       <ul className="mt-2 space-y-2.5">

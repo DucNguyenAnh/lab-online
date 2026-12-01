@@ -1,4 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
+import { SequencePuzzle } from "@/components/sites/lab-online/games/sequence-puzzle";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -153,6 +155,19 @@ export function Bai10Content() {
 
       <SubHeading>3. Lắp đặt mô hình</SubHeading>
 
+      <figure className="mt-4 overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetPath("/sites/lab-online/lessons/bai-10-thi-cong-day-dien.jpg")}
+          alt="Thi công lắp đặt dây dẫn điện"
+          className="w-full object-cover"
+        />
+        <figcaption className="bg-[#f9f8fc] px-4 py-2 text-xs leading-relaxed text-[#5b5568]">
+          Thi công lắp đặt dây dẫn điện trong tường — một bước thực tế khi lắp đặt mạch điện điều
+          khiển. Nguồn: Wikimedia Commons (KVDP, phạm vi công cộng).
+        </figcaption>
+      </figure>
+
       <P>
         <strong>a) Hướng dẫn an toàn điện</strong>
       </P>
@@ -191,6 +206,21 @@ export function Bai10Content() {
           Nối mạch điện vào nguồn điện, tuân thủ đúng hướng dẫn an toàn điện ở mục a.
         </Bullet>
       </ul>
+
+      <div className="mt-6">
+        <SequencePuzzle
+          title="Sắp xếp đúng quy trình lắp mạch điện"
+          instructions="Kéo hoặc bấm chọn từng thẻ để sắp xếp lại đúng thứ tự các bước lắp mạch điện điều khiển đèn sân nhà."
+          items={[
+            { id: "b1", label: "Chuẩn bị vật tư, thiết bị và công cụ (kìm bấm dây, khoan, băng dính điện, bút thử điện)" },
+            { id: "b2", label: "Xác định vị trí nguồn điện; đánh dấu vị trí lắp công tắc và đèn" },
+            { id: "b3", label: "Lắp công tắc vào bảng điện" },
+            { id: "b4", label: "Nối dây theo sơ đồ lắp đặt, lắp đèn vào đui đèn và treo đèn vào vị trí" },
+            { id: "b5", label: "Kiểm tra mạch điện: đúng sơ đồ, mối nối an toàn, không hở hoặc đoản mạch" },
+            { id: "b6", label: "Nối mạch điện vào nguồn điện theo đúng hướng dẫn an toàn" },
+          ]}
+        />
+      </div>
 
       <SubHeading>4. Thử nghiệm</SubHeading>
       <P>
