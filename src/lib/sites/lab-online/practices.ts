@@ -17,6 +17,15 @@ export const practices: Practice[] = [
       "Tự tay nối dây Nguồn, Aptomat, 2 công tắc 3 cực và bóng đèn trên bảng mạch ảo. Cấp nguồn để kiểm tra mạch chạy đúng, hoặc phát hiện chập mạch khi lắp sai.",
     status: "ready",
   },
+  {
+    slug: "dinh-luat-ohm",
+    title: "Định luật Ohm & Vạch màu điện trở",
+    subject: "Công nghệ - Điện tử",
+    grade: "Lớp 12",
+    summary:
+      "Đọc giá trị điện trở qua 4 vạch màu, sau đó chỉnh điện áp nguồn để khảo sát định luật Ohm U = I·R qua đồ thị trực quan và thử thách tính nhanh.",
+    status: "ready",
+  },
 ];
 
 export function getPracticeBySlug(slug: string): Practice | undefined {

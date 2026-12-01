@@ -41,7 +41,28 @@ export const tiers: Tier[] = [
           {
             label: "Trạng thái",
             tone: "stat",
-            items: ["1/1 bài thực hành sẵn sàng", "Có sơ đồ minh hoạ tương tác"],
+            items: ["2/2 bài thực hành sẵn sàng", "Có sơ đồ minh hoạ tương tác"],
+          },
+        ],
+      },
+      {
+        icon: "palette",
+        title: "Định luật Ohm & Vạch màu điện trở",
+        subtitle: "Công nghệ - Điện tử 12 • Đã có bài thực hành",
+        iconBg: "bg-[#f472b6]",
+        blocks: [
+          {
+            label: "Mục tiêu bài học",
+            tone: "highlight",
+            items: [
+              "Đọc đúng giá trị điện trở qua 4 vạch màu",
+              "Khảo sát định luật Ohm U = I·R bằng đồ thị trực quan",
+            ],
+          },
+          {
+            label: "Trạng thái",
+            tone: "stat",
+            items: ["Có đồ thị U–I & thử thách tính nhanh"],
           },
         ],
       },

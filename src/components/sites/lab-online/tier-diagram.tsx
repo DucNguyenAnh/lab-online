@@ -6,6 +6,7 @@ import {
   Package,
   CircleCheck,
   GraduationCap,
+  Palette,
 } from "lucide-react";
 import type { Tier, TierBlock } from "@/lib/sites/lab-online/curriculum";
 
@@ -15,6 +16,7 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   leaf: Leaf,
   cpu: Cpu,
   check: CircleCheck,
+  palette: Palette,
 };
 
 function Block({ block }: { block: TierBlock }) {
