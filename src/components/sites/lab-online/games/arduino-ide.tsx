@@ -13,6 +13,7 @@ import {
   type PirCheckState,
 } from "@/lib/sites/lab-online/arduino-scenarios";
 import { ArduinoBoard } from "@/components/sites/lab-online/games/arduino-board";
+import { TrafficIntersection } from "@/components/sites/lab-online/games/traffic-intersection";
 import { cn } from "@/lib/utils";
 
 const MAX_EVENTS = 1200;
@@ -288,6 +289,14 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
         {/* Board + Serial monitor */}
         <div className="flex min-w-0 flex-col gap-3">
           <ArduinoBoard scenario={scenario} pinValues={pinValues} onToggleInput={handleToggleInput} />
+
+          {scenario.id === "traffic" && (
+            <TrafficIntersection
+              redOn={(pinValues[scenario.components[0].pin] ?? 0) > 0}
+              yellowOn={(pinValues[scenario.components[1].pin] ?? 0) > 0}
+              greenOn={(pinValues[scenario.components[2].pin] ?? 0) > 0}
+            />
+          )}
 
           <div className="overflow-hidden rounded-xl border-2 border-[#211d35]">
             <div className="flex items-center gap-1.5 bg-[#f2f0f8] px-3 py-1.5">
