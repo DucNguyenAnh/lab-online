@@ -39,10 +39,6 @@ export function Navbar() {
               Nền tảng thực hành Công nghệ
             </span>
           </span>
-          <span className="ml-1 hidden items-center gap-1.5 rounded-full border border-[#211d35] bg-[#f1eefa] px-2 py-0.5 text-[10px] font-bold text-[#211d35] shadow-[1px_1px_0px_#211d35] lg:inline-flex">
-            <span className="size-1.5 animate-pulse rounded-full bg-[#16a34a]" />
-            2450 học sinh đã tham gia
-          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
