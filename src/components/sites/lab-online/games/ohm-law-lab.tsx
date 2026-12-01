@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Lightbulb, Plug, RotateCcw, Sparkles, TriangleAlert, PartyPopper } from "lucide-react";
+import { Lightbulb, Plug, RotateCcw, Sparkles, TriangleAlert, PartyPopper, AlertCircle } from "lucide-react";
 import {
   DIGIT_COLORS,
   MULTIPLIER_COLORS,
@@ -87,6 +87,15 @@ export function OhmLawLab() {
   }
 
   const brightness = Math.min(1, current / 0.25);
+  const nearOverload = !burnt && current > MAX_SAFE_AMPS * 0.75;
+  const flowActive = voltage > 0.05;
+  const flowDuration = Math.min(3, Math.max(0.2, 0.05 / Math.max(current, 0.0005)));
+  const flowColor = burnt ? "#dc2626" : "#4f46e5";
+
+  const CIRCUIT_PATH =
+    "M 42.5 35 L 42.5 25 L 130 25 " +
+    "M 200 25 L 277.5 25 L 277.5 35 " +
+    "M 277.5 90 L 277.5 110 L 42.5 110 L 42.5 90";
 
   const graph = useMemo(() => {
     const vMax = 12;
@@ -160,26 +169,54 @@ export function OhmLawLab() {
             Bước 2 — Thay đổi điện áp, quan sát dòng điện
           </p>
 
-          <div className="mt-4 flex items-center justify-center gap-6">
-            <div className="flex flex-col items-center gap-1">
-              <span className="flex size-12 items-center justify-center rounded-xl border-2 border-[#211d35] bg-[#4f46e5] shadow-[2px_2px_0px_#211d35]">
+          <p className="mt-3 text-center text-[11px] font-bold text-[#8a8396]">
+            Sơ đồ dòng điện — các dấu chấm di chuyển nhanh/chậm theo cường độ dòng điện I
+          </p>
+          <div className="relative mx-auto mt-2" style={{ width: 320, height: 130 }}>
+            <svg width={320} height={130} className="absolute inset-0">
+              {/* base wire */}
+              <path d={CIRCUIT_PATH} fill="none" stroke="#b9b4c4" strokeWidth="3" strokeLinejoin="round" />
+              {/* animated current flow */}
+              {flowActive && (
+                <path
+                  d={CIRCUIT_PATH}
+                  fill="none"
+                  stroke={flowColor}
+                  strokeWidth="3"
+                  strokeLinejoin="round"
+                  strokeDasharray="6 10"
+                  className={cn("lab-current-flow", burnt && "lab-flicker-fast")}
+                  style={{ animationDuration: `${flowDuration}s` }}
+                />
+              )}
+            </svg>
+
+            <div
+              className="absolute flex flex-col items-center gap-1"
+              style={{ left: 15, top: 35, width: 55, height: 55 }}
+            >
+              <span className="flex size-full items-center justify-center rounded-xl border-2 border-[#211d35] bg-[#4f46e5] shadow-[2px_2px_0px_#211d35]">
                 <Plug className="size-6 text-white" />
               </span>
-              <span className="text-[10px] font-bold text-[#5b5568]">Nguồn U</span>
+              <span className="absolute -bottom-5 text-[10px] font-bold text-[#5b5568]">Nguồn U</span>
             </div>
-            <div className="h-0.5 w-10 bg-[#211d35]" />
-            <div className="flex flex-col items-center gap-1">
-              <span className="flex size-12 items-center justify-center rounded-xl border-2 border-[#211d35] bg-[#e8d9b5] shadow-[2px_2px_0px_#211d35] text-sm font-black text-[#211d35]">
-                R
-              </span>
-              <span className="text-[10px] font-bold text-[#5b5568]">{formatOhms(resistance)}</span>
+
+            <div
+              className="absolute flex items-center justify-center rounded-xl border-2 border-[#211d35] bg-[#e8d9b5] text-sm font-black text-[#211d35] shadow-[2px_2px_0px_#211d35]"
+              style={{ left: 130, top: 5, width: 70, height: 40 }}
+            >
+              R
             </div>
-            <div className="h-0.5 w-10 bg-[#211d35]" />
-            <div className="flex flex-col items-center gap-1">
+
+            <div
+              className="absolute flex flex-col items-center gap-1"
+              style={{ left: 250, top: 35, width: 55, height: 55 }}
+            >
               <span
                 className={cn(
-                  "flex size-12 items-center justify-center rounded-full border-2 border-[#211d35] shadow-[2px_2px_0px_#211d35]",
-                  burnt ? "bg-[#211d35]" : "bg-white"
+                  "relative flex size-full items-center justify-center rounded-full border-2 border-[#211d35] shadow-[2px_2px_0px_#211d35]",
+                  burnt ? "bg-[#211d35]" : "bg-white",
+                  nearOverload && "lab-flicker-warn"
                 )}
                 style={!burnt ? { boxShadow: `0 0 ${brightness * 24}px ${brightness * 10}px rgba(245,158,11,${brightness * 0.6})` } : undefined}
               >
@@ -187,10 +224,21 @@ export function OhmLawLab() {
                   className={cn("size-6", burnt ? "text-[#5b5568]" : "text-[#f59e0b]")}
                   style={!burnt ? { opacity: 0.4 + brightness * 0.6 } : undefined}
                 />
+                {burnt && (
+                  <span className="lab-flicker-fast absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border-2 border-[#211d35] bg-[#dc2626]">
+                    <AlertCircle className="size-3 text-white" />
+                  </span>
+                )}
               </span>
-              <span className="text-[10px] font-bold text-[#5b5568]">Bóng đèn</span>
+              <span className="absolute -bottom-5 text-[10px] font-bold text-[#5b5568]">Bóng đèn</span>
             </div>
           </div>
+          <div className="h-5" />
+          {nearOverload && (
+            <p className="mt-1 text-center text-[11px] font-bold text-[#d97706]">
+              ⚡ Dòng điện sắp vượt ngưỡng an toàn — đèn bắt đầu nháy cảnh báo.
+            </p>
+          )}
 
           <div className="mt-5">
             <div className="flex items-center justify-between text-sm font-bold text-[#211d35]">

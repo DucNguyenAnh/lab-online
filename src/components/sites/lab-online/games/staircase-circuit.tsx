@@ -241,7 +241,7 @@ export function StaircaseCircuit() {
           </ComponentBox>
 
           <ComponentBox box={LAYOUT.mcb} label="Aptomat" tone={short ? "danger" : "default"}>
-            <Zap className={cn("size-7", short ? "text-[#dc2626]" : "text-[#f59e0b]")} />
+            <Zap className={cn("size-7", short ? "text-[#dc2626] lab-flicker-fast" : "text-[#f59e0b]")} />
           </ComponentBox>
 
           <SwitchBox
@@ -316,6 +316,27 @@ export function StaircaseCircuit() {
                 strokeDasharray="2 6"
               />
             )}
+            {/* Current-flow / overload effect on top of the real wires */}
+            {(lit || short) &&
+              wires.map((w) => {
+                const a = TERMINALS[w.a];
+                const b = TERMINALS[w.b];
+                return (
+                  <line
+                    key={`flow-${w.id}`}
+                    x1={a.x}
+                    y1={a.y}
+                    x2={b.x}
+                    y2={b.y}
+                    stroke={short ? "#dc2626" : "#fde68a"}
+                    strokeWidth={short ? 4 : 3}
+                    strokeLinecap="round"
+                    strokeDasharray={short ? undefined : "6 9"}
+                    className={short ? "lab-flicker-fast" : "lab-current-flow"}
+                    style={{ animationDuration: short ? "0.3s" : "0.5s" }}
+                  />
+                );
+              })}
           </svg>
 
           {/* Terminals */}

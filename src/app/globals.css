@@ -192,3 +192,27 @@
     animation: none;
   }
 }
+
+@keyframes current-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes flicker-fast {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes flicker-warn {
+  0%, 100% { opacity: 1; filter: none; }
+  50% { opacity: 0.55; filter: brightness(1.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-current-flow,
+  .lab-flicker-fast,
+  .lab-flicker-warn {
+    animation: none !important;
+  }
+}
