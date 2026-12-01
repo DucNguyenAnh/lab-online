@@ -5,9 +5,11 @@ import {
   FlaskConical,
   ArrowRight,
   Zap,
-  ShieldCheck,
-  MousePointerClick,
-  Target,
+  Cog,
+  Atom,
+  Sigma,
+  CircuitBoard,
+  Lightbulb,
 } from "lucide-react";
 import { Navbar } from "@/components/sites/lab-online/navbar";
 import { Footer } from "@/components/sites/lab-online/footer";
@@ -16,22 +18,12 @@ import { MagneticLink } from "@/components/sites/lab-online/magnetic-link";
 import { lessons } from "@/lib/sites/lab-online/lessons";
 import { practices } from "@/lib/sites/lab-online/practices";
 
-const highlights = [
-  {
-    icon: ShieldCheck,
-    title: "Miễn phí, không cần tài khoản",
-    desc: "Vào học và thực hành ngay, không phải đăng ký hay đăng nhập.",
-  },
-  {
-    icon: MousePointerClick,
-    title: "Học qua mô phỏng tương tác",
-    desc: "Kéo thả, nối dây, bấm công tắc — thực hành như trên thiết bị thật.",
-  },
-  {
-    icon: Target,
-    title: "Bám sát chương trình GDPT 2018",
-    desc: "Nội dung đối chiếu đúng sách giáo khoa Công nghệ hiện hành.",
-  },
+const floatIcons = [
+  { icon: Cog, label: "Công nghệ", iconBg: "#4f46e5" },
+  { icon: Atom, label: "Vật lý", iconBg: "#0ea5e9" },
+  { icon: CircuitBoard, label: "Mạch điện", iconBg: "#16a34a" },
+  { icon: Sigma, label: "Toán học", iconBg: "#a855f7" },
+  { icon: Lightbulb, label: "Sáng tạo", iconBg: "#f59e0b" },
 ];
 
 export default function Home() {
@@ -53,7 +45,7 @@ export default function Home() {
             <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-[#211d35] sm:text-6xl">
               Học Công Nghệ qua
               <br />
-              <span className="relative inline-block rotate-[-1deg] rounded-xl border-2 border-[#211d35] bg-[#f9a8d4] px-4 py-1 shadow-[4px_4px_0px_#211d35]">
+              <span className="bg-gradient-to-r from-[#4f46e5] to-[#f472b6] bg-clip-text text-transparent">
                 Thực Hành Trực Tuyến
               </span>
             </h1>
@@ -78,17 +70,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="border-y-2 border-[#211d35] bg-white">
-          <div className="mx-auto grid max-w-5xl gap-6 px-4 py-10 sm:grid-cols-3 sm:px-6">
-            {highlights.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#211d35] bg-[#f1eefa]">
-                  <Icon className="size-5 text-[#4f46e5]" />
+        <section className="overflow-hidden border-y-2 border-[#211d35] bg-white">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-start justify-center gap-x-10 gap-y-6 px-4 py-10 sm:px-6">
+            {floatIcons.map(({ icon: Icon, label, iconBg }, i) => (
+              <div key={label} className="flex flex-col items-center gap-2">
+                <span
+                  className="lab-float-icon flex size-14 items-center justify-center rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]"
+                  style={{ backgroundColor: iconBg, animationDelay: `${i * 0.3}s` }}
+                >
+                  <Icon className="size-7 text-white" />
                 </span>
-                <div>
-                  <h3 className="font-extrabold text-[#211d35]">{title}</h3>
-                  <p className="mt-0.5 text-sm text-[#5b5568]">{desc}</p>
-                </div>
+                <span className="text-xs font-bold text-[#5b5568]">{label}</span>
               </div>
             ))}
           </div>
