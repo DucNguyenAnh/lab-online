@@ -7,9 +7,12 @@ import {
   checkPir,
   checkTraffic,
   checklistComplete,
+  resolveComponentPins,
   type ArduinoScenario,
+  type BoardComponent,
   type CheckItem,
   type PinEvent,
+  type PinModeCall,
   type PirCheckState,
 } from "@/lib/sites/lab-online/arduino-scenarios";
 import { ArduinoBoard } from "@/components/sites/lab-online/games/arduino-board";
@@ -28,6 +31,7 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
   const [serialLog, setSerialLog] = useState<string[]>([]);
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [checklist, setChecklist] = useState<CheckItem[]>([]);
+  const [resolvedComponents, setResolvedComponents] = useState<BoardComponent[]>(scenario.components);
 
   const genRef = useRef<Generator<YieldAction, void> | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -36,6 +40,8 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
   const speedRef = useRef<number>(1);
   const inputPinsRef = useRef<Record<number, number>>({});
   const eventsRef = useRef<PinEvent[]>([]);
+  const pinModeCallsRef = useRef<PinModeCall[]>([]);
+  const resolvedRef = useRef<BoardComponent[]>(scenario.components);
   const pirStateRef = useRef<PirCheckState>({ lastMotionOnAt: null, lastMotionOffAt: null });
   const logBufferRef = useRef<string[]>([]);
   const logTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -60,10 +66,21 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
 
   function recomputeChecklist() {
     if (scenario.id === "traffic") {
-      setChecklist(checkTraffic(eventsRef.current, simTimeRef.current));
+      const [r, y, g] = resolvedRef.current;
+      setChecklist(
+        checkTraffic(eventsRef.current, simTimeRef.current, { red: r.pin, yellow: y.pin, green: g.pin })
+      );
     } else if (scenario.id === "pir") {
-      setChecklist(checkPir(eventsRef.current, simTimeRef.current, pirStateRef.current));
+      const ledComp = resolvedRef.current.find((c) => c.kind === "led" || c.kind === "buzzer");
+      setChecklist(checkPir(eventsRef.current, simTimeRef.current, pirStateRef.current, ledComp?.pin ?? 8));
     }
+  }
+
+  function handlePinMode(pin: number, mode: number) {
+    pinModeCallsRef.current.push({ pin, mode });
+    const next = resolveComponentPins(scenario, pinModeCallsRef.current);
+    resolvedRef.current = next;
+    setResolvedComponents(next);
   }
 
   function flushLog() {
@@ -129,6 +146,9 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
     eventsRef.current = [];
     simTimeRef.current = 0;
     pirStateRef.current = { lastMotionOnAt: null, lastMotionOffAt: null };
+    pinModeCallsRef.current = [];
+    resolvedRef.current = scenario.components;
+    setResolvedComponents(scenario.components);
     setChecklist([]);
     setPinValues((prev) => {
       const next: Record<number, number> = {};
@@ -140,7 +160,7 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
 
     try {
       const interp = createInterpreter(code, {
-        pinMode: () => {},
+        pinMode: (pin, mode) => handlePinMode(pin, mode),
         digitalWrite: (pin, value) => recordWrite(pin, value ? 1 : 0),
         digitalRead: (pin) => inputPinsRef.current[pin] ?? 0,
         analogWrite: (pin, value) => recordWrite(pin, value),
@@ -175,6 +195,9 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
     setChecklist([]);
     eventsRef.current = [];
     inputPinsRef.current = {};
+    pinModeCallsRef.current = [];
+    resolvedRef.current = scenario.components;
+    setResolvedComponents(scenario.components);
   }
 
   function handleToggleInput(pin: number) {
@@ -238,6 +261,22 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
         </div>
       </div>
 
+      <div className="mt-4 flex flex-col gap-3">
+        <ArduinoBoard
+          scenario={{ ...scenario, components: resolvedComponents }}
+          pinValues={pinValues}
+          onToggleInput={handleToggleInput}
+        />
+
+        {scenario.id === "traffic" && (
+          <TrafficIntersection
+            redOn={(pinValues[resolvedComponents[0]?.pin] ?? 0) > 0}
+            yellowOn={(pinValues[resolvedComponents[1]?.pin] ?? 0) > 0}
+            greenOn={(pinValues[resolvedComponents[2]?.pin] ?? 0) > 0}
+          />
+        )}
+      </div>
+
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         {/* Code editor */}
         <div className="min-w-0 overflow-hidden rounded-xl border-2 border-[#211d35]">
@@ -286,18 +325,8 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
           )}
         </div>
 
-        {/* Board + Serial monitor */}
+        {/* Serial monitor + checklist */}
         <div className="flex min-w-0 flex-col gap-3">
-          <ArduinoBoard scenario={scenario} pinValues={pinValues} onToggleInput={handleToggleInput} />
-
-          {scenario.id === "traffic" && (
-            <TrafficIntersection
-              redOn={(pinValues[scenario.components[0].pin] ?? 0) > 0}
-              yellowOn={(pinValues[scenario.components[1].pin] ?? 0) > 0}
-              greenOn={(pinValues[scenario.components[2].pin] ?? 0) > 0}
-            />
-          )}
-
           <div className="overflow-hidden rounded-xl border-2 border-[#211d35]">
             <div className="flex items-center gap-1.5 bg-[#f2f0f8] px-3 py-1.5">
               <Terminal className="size-3.5 text-[#5b5568]" />

@@ -9,8 +9,14 @@ export type ComponentKind = "led" | "button" | "pir" | "buzzer";
 export interface BoardComponent {
   kind: ComponentKind;
   pin: number;
-  label: string;
+  /** Short name, e.g. "LED Đỏ" — the pin number is appended dynamically at
+   * render time (from the resolved, possibly-remapped pin), never baked in. */
+  name: string;
   color?: string; // for LEDs
+}
+
+export function componentLabel(comp: BoardComponent): string {
+  return `${comp.name} — chân ${comp.pin}`;
 }
 
 export interface PinEvent {
@@ -50,7 +56,7 @@ export const BLINK_SCENARIO: ArduinoScenario = {
   shortLabel: "Nhấp nháy LED",
   summary:
     "Bài kinh điển đầu tiên của mọi người học Arduino: làm một chiếc đèn LED nhấp nháy bật/tắt liên tục.",
-  components: [{ kind: "led", pin: 13, label: "LED chân 13", color: "#f59e0b" }],
+  components: [{ kind: "led", pin: 13, name: "LED", color: "#f59e0b" }],
   starterCode: `void setup() {
   pinMode(13, OUTPUT);
 }
@@ -78,9 +84,9 @@ export const TRAFFIC_SCENARIO: ArduinoScenario = {
   summary:
     "Lập trình chu kỳ Đỏ – Xanh – Vàng của một cột đèn giao thông bằng 3 LED, đúng nguyên tắc không bao giờ để đèn đỏ và xanh cùng sáng.",
   components: [
-    { kind: "led", pin: 10, label: "LED Đỏ — chân 10", color: "#dc2626" },
-    { kind: "led", pin: 11, label: "LED Vàng — chân 11", color: "#f59e0b" },
-    { kind: "led", pin: 12, label: "LED Xanh — chân 12", color: "#16a34a" },
+    { kind: "led", pin: 10, name: "LED Đỏ", color: "#dc2626" },
+    { kind: "led", pin: 11, name: "LED Vàng", color: "#f59e0b" },
+    { kind: "led", pin: 12, name: "LED Xanh", color: "#16a34a" },
   ],
   starterCode: `int red = 10;
 int yellow = 11;
@@ -125,8 +131,8 @@ export const PIR_SCENARIO: ArduinoScenario = {
   summary:
     "Đọc tín hiệu từ cảm biến thân nhiệt hồng ngoại PIR để tự động bật đèn khi có người đi qua, giống hệ thống đèn hành lang cảm biến chuyển động.",
   components: [
-    { kind: "pir", pin: 2, label: "Cảm biến PIR — chân 2" },
-    { kind: "led", pin: 8, label: "LED chiếu sáng — chân 8", color: "#fde68a" },
+    { kind: "pir", pin: 2, name: "Cảm biến PIR" },
+    { kind: "led", pin: 8, name: "LED chiếu sáng", color: "#fde68a" },
   ],
   starterCode: `int pirPin = 2;
 int ledPin = 8;
@@ -163,6 +169,37 @@ export function getScenario(id: string): ArduinoScenario {
   return ARDUINO_SCENARIOS.find((s) => s.id === id) ?? BLINK_SCENARIO;
 }
 
+export interface PinModeCall {
+  pin: number;
+  mode: number;
+}
+
+/**
+ * The wiring is editable through the code: whichever pin(s) the sketch's
+ * setup() actually calls pinMode(..., OUTPUT/INPUT) on are matched, in
+ * call order, against this scenario's output/input component slots — so
+ * if a student changes a pin number, the drawn wiring moves with it.
+ * Falls back to the scenario's documented default pin for any slot the
+ * code hasn't declared (yet).
+ */
+export function resolveComponentPins(scenario: ArduinoScenario, pinModeCalls: PinModeCall[]): BoardComponent[] {
+  const outputPins = pinModeCalls.filter((c) => c.mode === 1).map((c) => c.pin);
+  const inputPins = pinModeCalls.filter((c) => c.mode === 0 || c.mode === 2).map((c) => c.pin);
+  let oi = 0;
+  let ii = 0;
+  return scenario.components.map((comp) => {
+    const isOutput = comp.kind === "led" || comp.kind === "buzzer";
+    if (isOutput) {
+      const pin = outputPins[oi] ?? comp.pin;
+      oi++;
+      return { ...comp, pin };
+    }
+    const pin = inputPins[ii] ?? comp.pin;
+    ii++;
+    return { ...comp, pin };
+  });
+}
+
 // ---------- Checkers ----------
 
 function onIntervals(events: PinEvent[], pin: number, endT: number): { start: number; end: number }[] {
@@ -194,11 +231,12 @@ function overlaps(a: { start: number; end: number }[], b: { start: number; end: 
   return false;
 }
 
-export function checkTraffic(events: PinEvent[], nowMs: number): CheckItem[] {
-  const scenario = TRAFFIC_SCENARIO;
-  const redPin = scenario.components[0].pin;
-  const yellowPin = scenario.components[1].pin;
-  const greenPin = scenario.components[2].pin;
+export function checkTraffic(
+  events: PinEvent[],
+  nowMs: number,
+  pins: { red: number; yellow: number; green: number }
+): CheckItem[] {
+  const { red: redPin, yellow: yellowPin, green: greenPin } = pins;
 
   const redOn = onIntervals(events, redPin, nowMs);
   const yellowOn = onIntervals(events, yellowPin, nowMs);
@@ -253,8 +291,7 @@ export interface PirCheckState {
   lastMotionOffAt: number | null;
 }
 
-export function checkPir(events: PinEvent[], nowMs: number, state: PirCheckState): CheckItem[] {
-  const ledPin = PIR_SCENARIO.components[1].pin;
+export function checkPir(events: PinEvent[], nowMs: number, state: PirCheckState, ledPin: number): CheckItem[] {
   const ledEvents = events.filter((e) => e.pin === ledPin).sort((a, b) => a.t - b.t);
 
   const items: CheckItem[] = [];

@@ -1,7 +1,7 @@
 "use client";
 
 import { Volume2 } from "lucide-react";
-import type { ArduinoScenario, BoardComponent } from "@/lib/sites/lab-online/arduino-scenarios";
+import { componentLabel, type ArduinoScenario, type BoardComponent } from "@/lib/sites/lab-online/arduino-scenarios";
 import { cn } from "@/lib/utils";
 
 function ledBrightness(raw: number | undefined): number {
@@ -195,7 +195,7 @@ export function ArduinoBoard({
                 className="size-2 shrink-0 rounded-full"
                 style={{ backgroundColor: WIRE_COLORS[i % WIRE_COLORS.length] }}
               />
-              <span className="font-bold text-[#cbd5e1]">{comp.label}</span>
+              <span className="font-bold text-[#cbd5e1]">{componentLabel(comp)}</span>
               {isOutput ? (
                 <span className={cn("font-semibold", on ? "text-[#86efac]" : "text-[#64748b]")}>
                   {on ? `đang sáng${brightness < 0.95 ? ` (${Math.round(brightness * 100)}%)` : ""}` : "đang tắt"}
