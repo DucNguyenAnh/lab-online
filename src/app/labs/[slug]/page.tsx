@@ -5,11 +5,13 @@ import { Navbar } from "@/components/sites/lab-online/navbar";
 import { Footer } from "@/components/sites/lab-online/footer";
 import { StaircaseCircuitPractice } from "@/components/sites/lab-online/practices/staircase-circuit-page";
 import { OhmLawPractice } from "@/components/sites/lab-online/practices/ohm-law-page";
+import { LogicGatesPractice } from "@/components/sites/lab-online/practices/logic-gates-page";
 import { practices, getPracticeBySlug } from "@/lib/sites/lab-online/practices";
 
 const CONTENT: Record<string, React.ComponentType> = {
   "mach-dien-cau-thang": StaircaseCircuitPractice,
   "dinh-luat-ohm": OhmLawPractice,
+  "dien-tu-so": LogicGatesPractice,
 };
 
 export function generateStaticParams() {

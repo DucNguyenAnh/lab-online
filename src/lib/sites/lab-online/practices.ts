@@ -26,6 +26,15 @@ export const practices: Practice[] = [
       "Đọc giá trị điện trở qua 4 vạch màu, sau đó chỉnh điện áp nguồn để khảo sát định luật Ohm U = I·R qua đồ thị trực quan và thử thách tính nhanh.",
     status: "ready",
   },
+  {
+    slug: "dien-tu-so",
+    title: "Điện tử số & Cổng logic",
+    subject: "Công nghệ - Điện tử",
+    grade: "Lớp 12",
+    summary:
+      "Tương tác với các cổng AND, OR, NOT, NAND, NOR, XOR qua bảng chân trị trực quan, sau đó tự ghép nhiều cổng lại thành một mạch điện tử số hoàn chỉnh trong phần thực hành tổng.",
+    status: "ready",
+  },
 ];
 
 export function getPracticeBySlug(slug: string): Practice | undefined {

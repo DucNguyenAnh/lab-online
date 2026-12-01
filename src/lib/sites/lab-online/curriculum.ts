@@ -104,11 +104,23 @@ export const tiers: Tier[] = [
     boxes: [
       {
         icon: "cpu",
-        title: "Thiết kế mạch logic cơ bản",
-        subtitle: "Đang biên soạn",
+        title: "Điện tử số & Cổng logic",
+        subtitle: "Công nghệ - Điện tử 12 • Đã có bài thực hành",
         iconBg: "bg-[#ec4899]",
         blocks: [
-          { label: "Lộ trình", items: ["Dự kiến bổ sung trong học kì tới"] },
+          {
+            label: "Mục tiêu bài học",
+            tone: "highlight",
+            items: [
+              "Lập bảng chân trị của cổng AND, OR, NOT, NAND, NOR, XOR",
+              "Ghép nhiều cổng logic thành một mạch điện tử số hoàn chỉnh",
+            ],
+          },
+          {
+            label: "Trạng thái",
+            tone: "stat",
+            items: ["Có bảng mạch tự do để thiết kế & thử thách kiểm tra"],
+          },
         ],
       },
     ],
