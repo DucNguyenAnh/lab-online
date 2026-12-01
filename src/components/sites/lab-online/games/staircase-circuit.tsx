@@ -177,13 +177,13 @@ export function StaircaseCircuit() {
   return (
     <div
       className={cn(
-        "rounded-2xl border-2 border-[#151515] bg-white p-4 shadow-[4px_4px_0px_#151515] sm:p-5",
+        "rounded-2xl border-2 border-[#211d35] bg-white p-4 shadow-[4px_4px_0px_#211d35] sm:p-5",
         short && "animate-[shake_0.4s_ease-in-out]"
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-[#505a68]">Màu dây:</span>
+          <span className="text-xs font-bold text-[#5b5568]">Màu dây:</span>
           {WIRE_COLORS.map((c) => (
             <button
               key={c}
@@ -191,22 +191,19 @@ export function StaircaseCircuit() {
               onClick={() => setWireColor(c)}
               aria-label={`Chọn màu dây ${c}`}
               className={cn(
-                "size-6 rounded-full border-2 border-[#151515] transition",
-                wireColor === c && "ring-2 ring-offset-1 ring-[#151515]"
+                "size-6 rounded-full border-2 border-[#211d35] transition",
+                wireColor === c && "ring-2 ring-offset-1 ring-[#211d35]"
               )}
               style={{ backgroundColor: c }}
             />
           ))}
-          <span className="ml-2 hidden text-xs font-semibold text-[#808b96] sm:inline">
-            Rê từ 1 cực kéo thả sang cực kia để nối dây. Bấm vào dây để xoá.
-          </span>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#151515] bg-white px-3 py-1.5 text-xs font-bold text-[#151515] shadow-[2px_2px_0px_#151515] transition hover:bg-[#f8fafc]"
+            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#211d35] bg-white px-3 py-1.5 text-xs font-bold text-[#211d35] shadow-[2px_2px_0px_#211d35] transition hover:bg-[#f9f8fc]"
           >
             <RotateCcw className="size-3.5" />
             Làm lại
@@ -215,8 +212,8 @@ export function StaircaseCircuit() {
             type="button"
             onClick={handlePowerClick}
             className={cn(
-              "inline-flex items-center gap-2 rounded-xl border-2 border-[#151515] px-4 py-2 text-sm font-bold text-[#151515] shadow-[3px_3px_0px_#151515] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#151515] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#151515]",
-              powered ? "bg-[#fee2e2]" : "bg-[#5294ff]"
+              "inline-flex items-center gap-2 rounded-xl border-2 border-[#211d35] px-4 py-2 text-sm font-bold text-[#211d35] shadow-[3px_3px_0px_#211d35] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#211d35] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#211d35]",
+              powered ? "bg-[#fee2e2]" : "bg-[#4f46e5]"
             )}
           >
             {powered ? <PowerOff className="size-4" /> : <Power className="size-4" />}
@@ -225,15 +222,22 @@ export function StaircaseCircuit() {
         </div>
       </div>
 
+      <p className="mt-2 text-xs font-semibold text-[#8a8396]">
+        Rê từ 1 cực kéo thả sang cực kia để nối dây. Bấm vào dây để xoá.
+      </p>
+      <p className="mt-1 text-center text-[11px] font-semibold text-[#8a8396] sm:hidden">
+        ← Vuốt ngang trong khung bên dưới để xem toàn bộ bảng mạch →
+      </p>
+
       {/* Board */}
-      <div className="relative mt-4 overflow-x-auto rounded-2xl border-2 border-[#151515] bg-[#f3f6fa]">
+      <div className="relative mt-3 overflow-x-auto rounded-2xl border-2 border-[#211d35] bg-[#f6f5fb]">
         <div
           ref={boardRef}
           className="relative touch-none select-none"
           style={{ width: BOARD.width, height: BOARD.height, minWidth: BOARD.width }}
         >
           <ComponentBox box={LAYOUT.source} label="Nguồn AC 220V">
-            <Plug className="size-9 text-[#5294ff]" />
+            <Plug className="size-9 text-[#4f46e5]" />
           </ComponentBox>
 
           <ComponentBox box={LAYOUT.mcb} label="Aptomat" tone={short ? "danger" : "default"}>
@@ -269,16 +273,16 @@ export function StaircaseCircuit() {
             )}
             <span
               className={cn(
-                "flex items-center justify-center rounded-full border-2 border-[#151515] bg-white",
+                "flex items-center justify-center rounded-full border-2 border-[#211d35] bg-white",
                 lit && "bg-[#fef3c7]"
               )}
               style={{ width: LAYOUT.lamp.r * 2, height: LAYOUT.lamp.r * 2 }}
             >
               <Lightbulb
-                className={cn("size-10", lit ? "fill-[#f59e0b] text-[#f59e0b]" : "text-[#94a3b8]")}
+                className={cn("size-10", lit ? "fill-[#f59e0b] text-[#f59e0b]" : "text-[#9c94ab]")}
               />
             </span>
-            <span className="mt-1.5 text-xs font-bold text-[#505a68]">Bóng đèn</span>
+            <span className="mt-1.5 text-xs font-bold text-[#5b5568]">Bóng đèn</span>
           </div>
 
           {/* Wires + internal connections */}
@@ -287,7 +291,7 @@ export function StaircaseCircuit() {
               const a = TERMINALS[e.a];
               const b = TERMINALS[e.b];
               return (
-                <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#94a3b8" strokeWidth={2} strokeDasharray="4 4" />
+                <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#9c94ab" strokeWidth={2} strokeDasharray="4 4" />
               );
             })}
             {wires.map((w) => {
@@ -326,11 +330,11 @@ export function StaircaseCircuit() {
                 data-terminal={id}
                 onPointerDown={handleTerminalDown(id)}
                 className={cn(
-                  "absolute flex size-5 -translate-x-1/2 -translate-y-1/2 touch-none items-center justify-center rounded-full border-2 border-[#151515] transition",
+                  "absolute flex size-5 -translate-x-1/2 -translate-y-1/2 touch-none items-center justify-center rounded-full border-2 border-[#211d35] transition",
                   isSelected
-                    ? "scale-125 bg-[#f4d77c]"
+                    ? "scale-125 bg-[#f9a8d4]"
                     : hasWire
-                      ? "bg-[#151515]"
+                      ? "bg-[#211d35]"
                       : "cursor-grab bg-white hover:scale-110 active:cursor-grabbing"
                 )}
                 style={{ left: p.x, top: p.y }}
@@ -340,7 +344,7 @@ export function StaircaseCircuit() {
 
           {blocked && (
             <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-white/80">
-              <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#151515] bg-[#fee2e2] px-3 py-1.5 text-xs font-bold text-[#151515] shadow-[2px_2px_0px_#151515]">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#211d35] bg-[#fee2e2] px-3 py-1.5 text-xs font-bold text-[#211d35] shadow-[2px_2px_0px_#211d35]">
                 <CircleAlert className="size-3.5" />
                 Hãy ngắt nguồn trước khi đấu lại dây!
               </span>
@@ -353,10 +357,10 @@ export function StaircaseCircuit() {
       {status && (
         <div
           className={cn(
-            "mt-4 flex items-center justify-center gap-2 rounded-xl border-2 border-[#151515] px-5 py-2.5 text-center text-sm font-bold text-[#151515] shadow-[3px_3px_0px_#151515]",
+            "mt-4 flex items-center justify-center gap-2 rounded-xl border-2 border-[#211d35] px-5 py-2.5 text-center text-sm font-bold text-[#211d35] shadow-[3px_3px_0px_#211d35]",
             lit && "bg-[#dcfce7]",
             short && "bg-[#fee2e2]",
-            status === "open" && "bg-[#f1f5f9]"
+            status === "open" && "bg-[#f2f0f8]"
           )}
         >
           {lit && (
@@ -373,7 +377,7 @@ export function StaircaseCircuit() {
           )}
           {status === "open" && (
             <>
-              <Info className="size-4 text-[#505a68]" />
+              <Info className="size-4 text-[#5b5568]" />
               Mạch hở, đèn chưa sáng. Kiểm tra lại các đầu dây theo thứ tự trong gợi ý.
             </>
           )}
@@ -397,13 +401,13 @@ function ComponentBox({
   return (
     <div
       className={cn(
-        "absolute flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-[#151515] shadow-[2px_2px_0px_#151515]",
+        "absolute flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-[#211d35] shadow-[2px_2px_0px_#211d35]",
         tone === "danger" ? "bg-[#fee2e2]" : "bg-white"
       )}
       style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
     >
       {children}
-      <span className="px-1 text-center text-xs font-bold text-[#505a68]">{label}</span>
+      <span className="px-1 text-center text-xs font-bold text-[#5b5568]">{label}</span>
     </div>
   );
 }
@@ -421,26 +425,26 @@ function SwitchBox({
 }) {
   return (
     <div
-      className="absolute flex flex-col items-center gap-2 rounded-xl border-2 border-[#151515] bg-white p-2 shadow-[2px_2px_0px_#151515]"
+      className="absolute flex flex-col items-center gap-2 rounded-xl border-2 border-[#211d35] bg-white p-2 shadow-[2px_2px_0px_#211d35]"
       style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
     >
-      <span className="mt-1 text-xs font-bold text-[#505a68]">{label}</span>
+      <span className="mt-1 text-xs font-bold text-[#5b5568]">{label}</span>
       <button
         type="button"
         onClick={onToggle}
         aria-label={`Bật ${label} sang vị trí còn lại`}
-        className="relative flex h-9 w-20 items-center rounded-full border-2 border-[#151515] bg-[#eef2f6] p-1 shadow-[2px_2px_0px_#151515] transition hover:brightness-95"
+        className="relative flex h-9 w-20 items-center rounded-full border-2 border-[#211d35] bg-[#f1eefa] p-1 shadow-[2px_2px_0px_#211d35] transition hover:brightness-95"
       >
         <span
           className={cn(
-            "absolute flex size-7 items-center justify-center rounded-full border-2 border-[#151515] bg-[#f4d77c] text-[11px] font-black text-[#151515] transition-transform duration-200",
+            "absolute flex size-7 items-center justify-center rounded-full border-2 border-[#211d35] bg-[#f9a8d4] text-[11px] font-black text-[#211d35] transition-transform duration-200",
             position === 2 && "translate-x-[42px]"
           )}
         >
           {position}
         </span>
       </button>
-      <span className="text-[10px] font-semibold text-[#808b96]">Bấm để đổi vị trí</span>
+      <span className="text-[10px] font-semibold text-[#8a8396]">Bấm để đổi vị trí</span>
     </div>
   );
 }

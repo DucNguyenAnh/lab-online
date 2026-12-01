@@ -55,12 +55,12 @@ function NameChip({
   const { ref: magneticRef, onPointerMove, onPointerLeave } = useMagneticHover<HTMLDivElement>(0.18);
   const toneClass =
     state === "matched"
-      ? "border-[#16a34a] bg-[#dcfce7] text-[#151515]"
+      ? "border-[#16a34a] bg-[#dcfce7] text-[#211d35]"
       : state === "wrong"
         ? "border-[#dc2626] bg-[#fee2e2]"
         : state === "selected"
-          ? "-translate-x-0.5 -translate-y-0.5 border-[#151515] bg-[#f4d77c] shadow-[3px_3px_0px_#151515]"
-          : "border-[#151515] bg-white hover:bg-[#f8fafc] cursor-grab active:cursor-grabbing";
+          ? "-translate-x-0.5 -translate-y-0.5 border-[#211d35] bg-[#f9a8d4] shadow-[3px_3px_0px_#211d35]"
+          : "border-[#211d35] bg-white hover:bg-[#f9f8fc] cursor-grab active:cursor-grabbing";
 
   return (
     <div
@@ -68,7 +68,7 @@ function NameChip({
       onPointerMove={state === "idle" ? onPointerMove : undefined}
       onPointerLeave={onPointerLeave}
       onPointerDown={state === "matched" ? undefined : onPointerDown}
-      className={`touch-none rounded-xl border-2 px-3 py-2.5 text-left text-xs font-bold shadow-[2px_2px_0px_#151515] transition select-none sm:text-sm ${toneClass}`}
+      className={`touch-none rounded-xl border-2 px-3 py-2.5 text-left text-xs font-bold shadow-[2px_2px_0px_#211d35] transition select-none sm:text-sm ${toneClass}`}
     >
       {label}
     </div>
@@ -150,27 +150,27 @@ export function DeviceMatchGame() {
   const draggedDevice = drag ? byId.get(drag.id) : null;
 
   return (
-    <div className="rounded-2xl border-2 border-[#151515] bg-white p-5 shadow-[4px_4px_0px_#151515] sm:p-6">
+    <div className="rounded-2xl border-2 border-[#211d35] bg-white p-5 shadow-[4px_4px_0px_#211d35] sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-xs font-bold tracking-wide text-[#ec4899] uppercase">
             Minigame thực hành
           </p>
-          <h3 className="mt-0.5 text-lg font-extrabold text-[#151515]">
+          <h3 className="mt-0.5 text-lg font-extrabold text-[#211d35]">
             Ghép tên thiết bị với kí hiệu
           </h3>
         </div>
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#151515] bg-white px-3 py-1.5 text-xs font-bold text-[#151515] shadow-[2px_2px_0px_#151515] transition hover:bg-[#f8fafc]"
+          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#211d35] bg-white px-3 py-1.5 text-xs font-bold text-[#211d35] shadow-[2px_2px_0px_#211d35] transition hover:bg-[#f9f8fc]"
         >
           <RotateCcw className="size-3.5" />
           Xáo lại
         </button>
       </div>
 
-      <p className="mt-2 text-sm leading-relaxed text-[#505a68]">
+      <p className="mt-2 text-sm leading-relaxed text-[#5b5568]">
         Kéo một tên thiết bị thả vào kí hiệu tương ứng (hoặc bấm chọn cả hai). Đúng {matched.size}/
         {DEVICES.length}.
       </p>
@@ -212,17 +212,17 @@ export function DeviceMatchGame() {
                 data-icon={id}
                 onClick={() => pickIcon(id)}
                 disabled={isMatched}
-                className={`flex items-center justify-center rounded-xl border-2 px-3 py-2.5 shadow-[2px_2px_0px_#151515] transition ${
+                className={`flex items-center justify-center rounded-xl border-2 px-3 py-2.5 shadow-[2px_2px_0px_#211d35] transition ${
                   isMatched
                     ? "border-[#16a34a] bg-[#dcfce7]"
                     : isWrong
                       ? "border-[#dc2626] bg-[#fee2e2]"
                       : isSelected || isHovered
-                        ? "-translate-x-0.5 -translate-y-0.5 border-[#151515] bg-[#f4d77c] shadow-[3px_3px_0px_#151515]"
-                        : "border-[#151515] bg-white hover:bg-[#f8fafc]"
+                        ? "-translate-x-0.5 -translate-y-0.5 border-[#211d35] bg-[#f9a8d4] shadow-[3px_3px_0px_#211d35]"
+                        : "border-[#211d35] bg-white hover:bg-[#f9f8fc]"
                 }`}
               >
-                <Icon className="size-5 text-[#151515]" />
+                <Icon className="size-5 text-[#211d35]" />
               </button>
             );
           })}
@@ -230,7 +230,7 @@ export function DeviceMatchGame() {
       </div>
 
       {allMatched && (
-        <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border-2 border-[#151515] bg-[#dcfce7] px-5 py-2.5 text-sm font-bold text-[#151515] shadow-[3px_3px_0px_#151515]">
+        <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border-2 border-[#211d35] bg-[#dcfce7] px-5 py-2.5 text-sm font-bold text-[#211d35] shadow-[3px_3px_0px_#211d35]">
           <PartyPopper className="size-4 text-[#16a34a]" />
           Tuyệt vời! Em đã ghép đúng tất cả thiết bị.
         </div>
@@ -239,7 +239,7 @@ export function DeviceMatchGame() {
       {/* Floating ghost chip that follows the pointer while dragging a name */}
       {drag && draggedDevice && (
         <div
-          className="pointer-events-none fixed z-50 rounded-xl border-2 border-[#151515] bg-[#f4d77c] px-3.5 py-2 text-xs font-bold shadow-[3px_3px_0px_#151515]"
+          className="pointer-events-none fixed z-50 rounded-xl border-2 border-[#211d35] bg-[#f9a8d4] px-3.5 py-2 text-xs font-bold shadow-[3px_3px_0px_#211d35]"
           style={{
             left: drag.x,
             top: drag.y,

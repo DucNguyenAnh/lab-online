@@ -11,7 +11,7 @@ function Segment() {
       {ITEMS.map(({ icon: Icon, label }) => (
         <span
           key={label}
-          className="flex items-center gap-2.5 text-sm font-extrabold tracking-wide text-[#151515] sm:text-base"
+          className="flex items-center gap-2.5 text-sm font-extrabold tracking-wide text-[#211d35] sm:text-base"
         >
           <Icon className="size-4 shrink-0" />
           {label}
@@ -23,7 +23,7 @@ function Segment() {
 
 export function Marquee() {
   return (
-    <div className="overflow-hidden rounded-xl border-2 border-[#151515] bg-[#f4d77c] shadow-[4px_4px_0px_#151515]">
+    <div className="overflow-hidden rounded-xl border-2 border-[#211d35] bg-[#f9a8d4] shadow-[4px_4px_0px_#211d35]">
       <div className="flex animate-[marquee_18s_linear_infinite] py-3">
         <Segment />
         <Segment />

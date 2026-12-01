@@ -7,24 +7,24 @@ import { electricalSymbols } from "@/lib/sites/lab-online/electrical-symbols";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mt-12 text-xl font-extrabold tracking-tight text-[#151515] sm:text-2xl">
+    <h2 className="mt-12 text-xl font-extrabold tracking-tight text-[#211d35] sm:text-2xl">
       {children}
     </h2>
   );
 }
 
 function SubHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="mt-7 text-base font-extrabold text-[#151515] sm:text-lg">{children}</h3>;
+  return <h3 className="mt-7 text-base font-extrabold text-[#211d35] sm:text-lg">{children}</h3>;
 }
 
 function P({ children }: { children: React.ReactNode }) {
-  return <p className="mt-3 text-[15px] leading-relaxed text-[#151515]">{children}</p>;
+  return <p className="mt-3 text-[15px] leading-relaxed text-[#211d35]">{children}</p>;
 }
 
 function Bullet({ label, children }: { label?: string; children: React.ReactNode }) {
   return (
-    <li className="flex gap-2 text-[15px] leading-relaxed text-[#151515]">
-      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#151515]" />
+    <li className="flex gap-2 text-[15px] leading-relaxed text-[#211d35]">
+      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#211d35]" />
       <span>
         {label && <strong>{label}: </strong>}
         {children}
@@ -91,8 +91,8 @@ export function Bai8Content() {
         <StructurePuzzle />
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-2xl border-2 border-[#151515] bg-[#f8fafc] p-5 shadow-[3px_3px_0px_#151515]">
-        <p className="mb-4 text-center text-xs font-bold text-[#505a68]">
+      <div className="mt-6 overflow-x-auto rounded-2xl border-2 border-[#211d35] bg-[#f9f8fc] p-5 shadow-[3px_3px_0px_#211d35]">
+        <p className="mb-4 text-center text-xs font-bold text-[#5b5568]">
           Hình 8.2 — Sơ đồ cấu trúc chung của hệ thống điện trong gia đình (đáp án tham khảo)
         </p>
         <ElectricalStructureDiagram />
@@ -113,7 +113,7 @@ export function Bai8Content() {
         không chỉ rõ vị trí lắp đặt cụ thể và khoảng cách đường dây nối giữa chúng.
       </P>
 
-      <p className="mt-6 text-xs font-bold text-[#505a68]">
+      <p className="mt-6 text-xs font-bold text-[#5b5568]">
         Bảng 8.1. Quy ước một số kí hiệu thông dụng trong sơ đồ hệ thống điện gia đình theo TCVN
         1615-75 và TCVN 1623-75 (minh hoạ)
       </p>
@@ -135,8 +135,8 @@ export function Bai8Content() {
         <Bullet label="Bước 3">Vẽ sơ đồ nguyên lí hệ thống điện.</Bullet>
       </ul>
 
-      <div className="mt-5 rounded-2xl border-2 border-[#151515] bg-white p-5 shadow-[3px_3px_0px_#151515]">
-        <p className="text-xs font-bold text-[#505a68]">
+      <div className="mt-5 rounded-2xl border-2 border-[#211d35] bg-white p-5 shadow-[3px_3px_0px_#211d35]">
+        <p className="text-xs font-bold text-[#5b5568]">
           Ví dụ — Sơ đồ nguyên lí hệ thống điện trong gia đình có một phòng
         </p>
         <ul className="mt-3 space-y-2.5">

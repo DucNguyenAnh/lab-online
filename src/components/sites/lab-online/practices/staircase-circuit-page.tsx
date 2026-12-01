@@ -18,23 +18,23 @@ export function StaircaseCircuitPractice() {
       </div>
 
       <aside className="flex flex-col gap-4">
-        <div className="rounded-2xl border-2 border-[#151515] bg-white p-4 shadow-[3px_3px_0px_#151515]">
-          <p className="text-sm leading-relaxed text-[#151515]">
+        <div className="rounded-2xl border-2 border-[#211d35] bg-white p-4 shadow-[3px_3px_0px_#211d35]">
+          <p className="text-sm leading-relaxed text-[#211d35]">
             Nối dây từ <strong>Nguồn</strong> → <strong>Aptomat</strong> → <strong>Công tắc 1</strong> →{" "}
             <strong>Công tắc 2</strong> → <strong>Bóng đèn</strong> → về lại <strong>Nguồn</strong>,
             sao cho dù bật ở công tắc nào, đèn cũng sáng/tắt được — đúng kiểu mạch cầu thang thật.
           </p>
         </div>
 
-        <div className="rounded-2xl border-2 border-dashed border-[#151515]/30 bg-[#f8fafc] p-4">
-          <p className="mb-2 text-[11px] font-black tracking-wide text-[#505a68] uppercase">
+        <div className="rounded-2xl border-2 border-dashed border-[#211d35]/30 bg-[#f9f8fc] p-4">
+          <p className="mb-2 text-[11px] font-black tracking-wide text-[#5b5568] uppercase">
             Rổ linh kiện
           </p>
           <div className="flex flex-wrap gap-2">
             {PARTS.map((p) => (
               <span
                 key={p.label}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#151515] bg-white px-2.5 py-1 text-[11px] font-bold text-[#151515]"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#211d35] bg-white px-2.5 py-1 text-[11px] font-bold text-[#211d35]"
               >
                 {p.icon && <p.icon className="size-3.5" />}
                 {p.label}
@@ -46,11 +46,11 @@ export function StaircaseCircuitPractice() {
         <Callout variant="muc-tieu" title="Mục tiêu">
           <ul className="space-y-1.5">
             <li className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#151515]" />
+              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#211d35]" />
               Lắp đúng mạch điều khiển 1 bóng đèn từ 2 vị trí công tắc khác nhau.
             </li>
             <li className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#151515]" />
+              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#211d35]" />
               Nhận biết mạch hở (đèn không sáng) và chập mạch (đoản mạch, nguy hiểm thực tế).
             </li>
           </ul>

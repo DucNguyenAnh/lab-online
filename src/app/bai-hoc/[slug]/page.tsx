@@ -40,28 +40,28 @@ export default async function LessonDetailPage({
 
       <main className="flex-1 bg-dot-grid">
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-          <nav className="flex items-center gap-1.5 text-xs font-medium text-[#505a68]">
-            <Link href="/" className="hover:text-[#151515]">Trang chủ</Link>
+          <nav className="flex items-center gap-1.5 text-xs font-medium text-[#5b5568]">
+            <Link href="/" className="hover:text-[#211d35]">Trang chủ</Link>
             <ChevronRight className="size-3.5" />
-            <Link href="/bai-hoc" className="hover:text-[#151515]">Bài học</Link>
+            <Link href="/bai-hoc" className="hover:text-[#211d35]">Bài học</Link>
             <ChevronRight className="size-3.5" />
-            <span className="text-[#151515]">Bài {lesson.number}</span>
+            <span className="text-[#211d35]">Bài {lesson.number}</span>
           </nav>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="rounded-full border-2 border-[#151515] bg-[#eef2f6] px-2.5 py-1 text-xs font-bold text-[#151515]">
+            <span className="rounded-full border-2 border-[#211d35] bg-[#f1eefa] px-2.5 py-1 text-xs font-bold text-[#211d35]">
               {lesson.subject} • {lesson.grade}
             </span>
-            <span className="rounded-full border-2 border-[#151515] bg-[#dcfce7] px-2.5 py-1 text-xs font-bold text-[#151515]">
+            <span className="rounded-full border-2 border-[#211d35] bg-[#dcfce7] px-2.5 py-1 text-xs font-bold text-[#211d35]">
               {lesson.curriculum}
             </span>
           </div>
 
-          <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-[#151515] sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-[#211d35] sm:text-3xl">
             Bài {lesson.number}: {lesson.title}
           </h1>
 
-          <div className="mt-8 rounded-2xl border-2 border-[#151515] bg-white p-6 shadow-[6px_6px_0px_#151515] sm:p-8">
+          <div className="mt-8 rounded-2xl border-2 border-[#211d35] bg-white p-6 shadow-[6px_6px_0px_#211d35] sm:p-8">
             <Content />
           </div>
         </div>

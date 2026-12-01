@@ -119,4 +119,4 @@ export function simulateCircuit(
   return "open";
 }
 
-export const WIRE_COLORS = ["#dc2626", "#2563eb", "#f59e0b", "#151515"];
+export const WIRE_COLORS = ["#dc2626", "#4f46e5", "#f59e0b", "#211d35"];

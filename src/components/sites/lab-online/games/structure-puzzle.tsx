@@ -69,15 +69,15 @@ function PoolChip({
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       onPointerDown={onPointerDown}
-      className={`inline-flex touch-none items-center gap-2 rounded-xl border-2 border-[#151515] px-3.5 py-2 text-xs font-bold shadow-[2px_2px_0px_#151515] select-none ${
+      className={`inline-flex touch-none items-center gap-2 rounded-xl border-2 border-[#211d35] px-3.5 py-2 text-xs font-bold shadow-[2px_2px_0px_#211d35] select-none ${
         selected
-          ? "-translate-x-0.5 -translate-y-0.5 bg-[#f4d77c] shadow-[3px_3px_0px_#151515]"
+          ? "-translate-x-0.5 -translate-y-0.5 bg-[#f9a8d4] shadow-[3px_3px_0px_#211d35]"
           : "cursor-grab bg-white active:cursor-grabbing"
       }`}
     >
       <piece.icon className="size-3.5" />
       {piece.label}
-      <Move className="size-3 text-[#151515]/30" />
+      <Move className="size-3 text-[#211d35]/30" />
     </div>
   );
 }
@@ -157,27 +157,27 @@ export function StructurePuzzle() {
   const draggedPiece = drag ? byId.get(drag.id) : null;
 
   return (
-    <div className="rounded-2xl border-2 border-[#151515] bg-white p-5 shadow-[4px_4px_0px_#151515] sm:p-6">
+    <div className="rounded-2xl border-2 border-[#211d35] bg-white p-5 shadow-[4px_4px_0px_#211d35] sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-xs font-bold tracking-wide text-[#5294ff] uppercase">
+          <p className="text-xs font-bold tracking-wide text-[#4f46e5] uppercase">
             Minigame thực hành
           </p>
-          <h3 className="mt-0.5 text-lg font-extrabold text-[#151515]">
+          <h3 className="mt-0.5 text-lg font-extrabold text-[#211d35]">
             Lắp ráp sơ đồ hệ thống điện
           </h3>
         </div>
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#151515] bg-white px-3 py-1.5 text-xs font-bold text-[#151515] shadow-[2px_2px_0px_#151515] transition hover:bg-[#f8fafc]"
+          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#211d35] bg-white px-3 py-1.5 text-xs font-bold text-[#211d35] shadow-[2px_2px_0px_#211d35] transition hover:bg-[#f9f8fc]"
         >
           <RotateCcw className="size-3.5" />
           Làm lại
         </button>
       </div>
 
-      <p className="mt-2 text-sm leading-relaxed text-[#505a68]">
+      <p className="mt-2 text-sm leading-relaxed text-[#5b5568]">
         Kéo một thẻ vào đúng ô (hoặc bấm chọn rồi bấm vào ô) theo đúng thứ tự kết nối — từ nguồn
         điện đến tải tiêu thụ.
       </p>
@@ -197,19 +197,19 @@ export function StructurePuzzle() {
               data-slot={index}
               onClick={() => placeInSlot(index)}
               disabled={checked}
-              className={`flex w-full max-w-md items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-left text-sm font-bold shadow-[2px_2px_0px_#151515] transition disabled:cursor-default ${
+              className={`flex w-full max-w-md items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-left text-sm font-bold shadow-[2px_2px_0px_#211d35] transition disabled:cursor-default ${
                 isCorrect
-                  ? "border-[#16a34a] bg-[#dcfce7] text-[#151515]"
+                  ? "border-[#16a34a] bg-[#dcfce7] text-[#211d35]"
                   : isWrong
-                    ? "border-[#dc2626] bg-[#fee2e2] text-[#151515]"
+                    ? "border-[#dc2626] bg-[#fee2e2] text-[#211d35]"
                     : isHovered
-                      ? "border-[#5294ff] bg-[#dbeafe] text-[#151515]"
+                      ? "border-[#4f46e5] bg-[#e0e7ff] text-[#211d35]"
                       : piece
-                        ? "border-[#151515] bg-[#eef2f6] text-[#151515] hover:bg-[#f8fafc]"
-                        : "border-dashed border-[#151515]/40 bg-white text-[#808b96] hover:border-[#151515]"
+                        ? "border-[#211d35] bg-[#f1eefa] text-[#211d35] hover:bg-[#f9f8fc]"
+                        : "border-dashed border-[#211d35]/40 bg-white text-[#8a8396] hover:border-[#211d35]"
               }`}
             >
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-[#151515] bg-white text-[10px] font-black">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-[#211d35] bg-white text-[10px] font-black">
                 {index + 1}
               </span>
               {piece && drag?.id !== piece.id ? (
@@ -230,7 +230,7 @@ export function StructurePuzzle() {
 
       {/* Pool */}
       {pool.length > 0 && (
-        <div className="mt-6 flex flex-wrap justify-center gap-2.5 border-t-2 border-dashed border-[#151515]/20 pt-5">
+        <div className="mt-6 flex flex-wrap justify-center gap-2.5 border-t-2 border-dashed border-[#211d35]/20 pt-5">
           {pool.map((id) => {
             const piece = byId.get(id)!;
             if (drag?.id === id) {
@@ -256,13 +256,13 @@ export function StructurePuzzle() {
             type="button"
             onClick={handleCheck}
             disabled={filledCount < PIECES.length}
-            className="inline-flex items-center gap-2 rounded-xl border-2 border-[#151515] bg-[#5294ff] px-5 py-2.5 text-sm font-bold text-[#151515] shadow-[3px_3px_0px_#151515] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#151515] disabled:pointer-events-none disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-xl border-2 border-[#211d35] bg-[#4f46e5] px-5 py-2.5 text-sm font-bold text-[#211d35] shadow-[3px_3px_0px_#211d35] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#211d35] disabled:pointer-events-none disabled:opacity-40"
           >
             <Shuffle className="size-4" />
             Kiểm tra kết quả
           </button>
         ) : isSolved ? (
-          <div className="inline-flex items-center gap-2 rounded-xl border-2 border-[#151515] bg-[#dcfce7] px-5 py-2.5 text-sm font-bold text-[#151515] shadow-[3px_3px_0px_#151515]">
+          <div className="inline-flex items-center gap-2 rounded-xl border-2 border-[#211d35] bg-[#dcfce7] px-5 py-2.5 text-sm font-bold text-[#211d35] shadow-[3px_3px_0px_#211d35]">
             <PartyPopper className="size-4 text-[#16a34a]" />
             Chính xác! Em đã lắp đúng thứ tự hệ thống điện.
           </div>
@@ -274,7 +274,7 @@ export function StructurePuzzle() {
             <button
               type="button"
               onClick={() => setChecked(false)}
-              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#151515] bg-white px-4 py-2 text-xs font-bold text-[#151515] shadow-[2px_2px_0px_#151515] transition hover:bg-[#f8fafc]"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#211d35] bg-white px-4 py-2 text-xs font-bold text-[#211d35] shadow-[2px_2px_0px_#211d35] transition hover:bg-[#f9f8fc]"
             >
               Sửa lại
             </button>
@@ -285,7 +285,7 @@ export function StructurePuzzle() {
       {/* Floating ghost chip that follows the pointer while dragging */}
       {drag && draggedPiece && (
         <div
-          className="pointer-events-none fixed z-50 inline-flex items-center gap-2 rounded-xl border-2 border-[#151515] bg-[#f4d77c] px-3.5 py-2 text-xs font-bold shadow-[3px_3px_0px_#151515]"
+          className="pointer-events-none fixed z-50 inline-flex items-center gap-2 rounded-xl border-2 border-[#211d35] bg-[#f9a8d4] px-3.5 py-2 text-xs font-bold shadow-[3px_3px_0px_#211d35]"
           style={{
             left: drag.x,
             top: drag.y,

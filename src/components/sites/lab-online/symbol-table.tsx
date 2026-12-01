@@ -41,12 +41,12 @@ export function SymbolTable({ symbols }: { symbols: ElectricalSymbol[] }) {
         return (
           <div
             key={s.name}
-            className="flex items-center gap-2.5 rounded-xl border-2 border-[#151515] bg-white px-3 py-2.5 shadow-[2px_2px_0px_#151515]"
+            className="flex items-center gap-2.5 rounded-xl border-2 border-[#211d35] bg-white px-3 py-2.5 shadow-[2px_2px_0px_#211d35]"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#151515] bg-[#eef2f6] text-[#151515]">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#211d35] bg-[#f1eefa] text-[#211d35]">
               <Icon className="size-4" />
             </span>
-            <span className="text-xs font-bold leading-tight text-[#151515]">{s.name}</span>
+            <span className="text-xs font-bold leading-tight text-[#211d35]">{s.name}</span>
           </div>
         );
       })}

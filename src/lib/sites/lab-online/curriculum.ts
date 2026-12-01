@@ -22,13 +22,13 @@ export interface Tier {
 export const tiers: Tier[] = [
   {
     title: "ĐIỆN – ĐIỆN TỬ",
-    headerBg: "bg-[#dbeafe]",
+    headerBg: "bg-[#e0e7ff]",
     boxes: [
       {
         icon: "bolt",
         title: "Bài 8: Hệ thống điện trong gia đình",
         subtitle: "Công nghệ 8 • Đã có bài thực hành",
-        iconBg: "bg-[#5294ff]",
+        iconBg: "bg-[#4f46e5]",
         blocks: [
           {
             label: "Mục tiêu bài học",
