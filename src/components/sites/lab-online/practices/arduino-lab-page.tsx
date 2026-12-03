@@ -5,6 +5,7 @@ import { Cpu, Lightbulb, Radar, Sun, TrafficCone } from "lucide-react";
 import { Callout } from "@/components/sites/lab-online/callout";
 import { ArduinoIde } from "@/components/sites/lab-online/games/arduino-ide";
 import { ARDUINO_SCENARIOS, type ArduinoScenario } from "@/lib/sites/lab-online/arduino-scenarios";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 import { cn } from "@/lib/utils";
 
 const SCENARIO_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -55,6 +56,28 @@ export function ArduinoLabPractice() {
             <strong>Chạy</strong> để mô phỏng ngay trên trình duyệt — không cần mạch thật hay dây cắm.
           </p>
         </div>
+
+        <figure className="overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath(
+              scenario.id === "ldr"
+                ? "/sites/lab-online/lessons/bai-26-dien-tro-quang.jpg"
+                : "/sites/lab-online/lessons/bai-25-arduino-uno.jpg"
+            )}
+            alt={
+              scenario.id === "ldr"
+                ? "Điện trở quang (LDR) thật dùng trong các mạch cảm biến ánh sáng"
+                : "Mạch Arduino Uno thật"
+            }
+            className="h-32 w-full object-cover"
+          />
+          <figcaption className="bg-[#f9f8fc] px-3 py-2 text-[11px] leading-relaxed text-[#5b5568]">
+            {scenario.id === "ldr"
+              ? "Sản phẩm thực tế: điện trở quang (LDR) — mạch mô phỏng dùng đúng nguyên lí cảm biến này."
+              : "Sản phẩm thực tế: mạch Arduino Uno — mã lệnh bên dưới chạy mô phỏng đúng như trên mạch thật."}
+          </figcaption>
+        </figure>
 
         <Callout variant="muc-tieu" title="Mục tiêu">
           <ul className="space-y-1.5">

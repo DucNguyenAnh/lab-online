@@ -1,6 +1,7 @@
 import { Cpu, Zap, Battery, Plug, Gauge } from "lucide-react";
 import { Callout } from "@/components/sites/lab-online/callout";
 import { InvertingAmpBreadboard } from "@/components/sites/lab-online/games/inverting-amp-breadboard";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 const PARTS = [
   { icon: Cpu, label: "IC LM741" },
@@ -26,6 +27,19 @@ export function InvertingAmpPractice() {
             trên đồng hồ vạn năng tại chân 6 — đúng quy trình đo trong SGK.
           </p>
         </div>
+
+        <figure className="overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath("/sites/lab-online/lessons/bai-20-breadboard-op-amp.jpg")}
+            alt="IC khuếch đại thuật toán lắp trên bo mạch thử"
+            className="h-32 w-full object-cover"
+          />
+          <figcaption className="bg-[#f9f8fc] px-3 py-2 text-[11px] leading-relaxed text-[#5b5568]">
+            Sản phẩm thực tế: IC khuếch đại thuật toán lắp trên bo mạch thử — phòng thực hành ảo
+            bên dưới mô phỏng đúng mạch khuếch đại đảo này.
+          </figcaption>
+        </figure>
 
         <div className="rounded-2xl border-2 border-dashed border-[#211d35]/30 bg-[#f9f8fc] p-4">
           <p className="mb-2 text-[11px] font-black tracking-wide text-[#5b5568] uppercase">

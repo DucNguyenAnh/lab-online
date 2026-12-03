@@ -1,6 +1,7 @@
 import { Plug, Zap, Cpu, Lightbulb } from "lucide-react";
 import { Callout } from "@/components/sites/lab-online/callout";
 import { ACCurrentDetector } from "@/components/sites/lab-online/games/ac-current-detector";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 const PARTS = [
   { icon: Plug, label: "Nguồn 12V DC" },
@@ -26,6 +27,19 @@ export function ACCurrentDetectorPractice() {
             và quan sát LED Đ.
           </p>
         </div>
+
+        <figure className="overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath("/sites/lab-online/lessons/bai-17-mach-breadboard.jpg")}
+            alt="Một mạch điện tử thật lắp trên bo mạch thử"
+            className="h-32 w-full object-cover"
+          />
+          <figcaption className="bg-[#f9f8fc] px-3 py-2 text-[11px] leading-relaxed text-[#5b5568]">
+            Sản phẩm thực tế: mạch điện tử lắp trên bo mạch thử (breadboard) — phòng thực hành ảo
+            bên dưới mô phỏng đúng cách lắp và đo trên một mạch như thế này.
+          </figcaption>
+        </figure>
 
         <div className="rounded-2xl border-2 border-dashed border-[#211d35]/30 bg-[#f9f8fc] p-4">
           <p className="mb-2 text-[11px] font-black tracking-wide text-[#5b5568] uppercase">

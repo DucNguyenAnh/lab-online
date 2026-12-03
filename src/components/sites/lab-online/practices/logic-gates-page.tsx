@@ -2,6 +2,7 @@ import { Cpu, ToggleLeft, Lightbulb } from "lucide-react";
 import { Callout } from "@/components/sites/lab-online/callout";
 import { LogicGateExplorer } from "@/components/sites/lab-online/games/logic-gate-explorer";
 import { LogicCircuitBuilder } from "@/components/sites/lab-online/games/logic-circuit-builder";
+import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 const PARTS = [
   { icon: ToggleLeft, label: "Công tắc đầu vào" },
@@ -24,6 +25,19 @@ export function LogicGatesPractice() {
             mạch điện tử số hoàn chỉnh — y như cách máy tính xử lí tín hiệu 0/1 bên trong.
           </p>
         </div>
+
+        <figure className="overflow-hidden rounded-2xl border-2 border-[#211d35] shadow-[3px_3px_0px_#211d35]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetPath("/sites/lab-online/lessons/bai-23-cam-bien-khoi.jpg")}
+            alt="Cảm biến khói thật trong một hệ thống báo cháy"
+            className="h-32 w-full object-cover"
+          />
+          <figcaption className="bg-[#f9f8fc] px-3 py-2 text-[11px] leading-relaxed text-[#5b5568]">
+            Sản phẩm thực tế: cảm biến khói trong hệ thống báo cháy — thử thách &quot;Mạch báo cháy&quot;
+            bên dưới mô phỏng đúng nguyên lí của thiết bị này.
+          </figcaption>
+        </figure>
 
         <div className="rounded-2xl border-2 border-dashed border-[#211d35]/30 bg-[#f8fafc] p-4">
           <p className="mb-2 text-[11px] font-black tracking-wide text-[#5b5568] uppercase">

@@ -17,7 +17,10 @@ import {
 } from "@/lib/sites/lab-online/arduino-scenarios";
 import { ArduinoBoard } from "@/components/sites/lab-online/games/arduino-board";
 import { TrafficIntersection } from "@/components/sites/lab-online/games/traffic-intersection";
+import { LdrChart, type LdrSample } from "@/components/sites/lab-online/games/ldr-chart";
 import { cn } from "@/lib/utils";
+
+const MAX_LDR_SAMPLES = 60;
 
 const MAX_EVENTS = 1200;
 const MAX_LOG_LINES = 300;
@@ -32,6 +35,7 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [checklist, setChecklist] = useState<CheckItem[]>([]);
   const [resolvedComponents, setResolvedComponents] = useState<BoardComponent[]>(scenario.components);
+  const [ldrSamples, setLdrSamples] = useState<LdrSample[]>([]);
 
   const genRef = useRef<Generator<YieldAction, void> | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -106,6 +110,15 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
     }
     setPinValues((prev) => (prev[pin] === value ? prev : { ...prev, [pin]: value }));
     if (scenario.hasChecker) recomputeChecklist();
+
+    if (scenario.id === "ldr") {
+      const dimLed = resolvedRef.current.find((c) => c.kind === "led" && c.pin !== 13);
+      const ldr = resolvedRef.current.find((c) => c.kind === "ldr");
+      if (dimLed && pin === dimLed.pin && ldr) {
+        const sensor = analogPinsRef.current[ldr.pin] ?? 512;
+        setLdrSamples((prev) => [...prev, { sensor, pwm: value }].slice(-MAX_LDR_SAMPLES));
+      }
+    }
   }
 
   function step(myRunId: number) {
@@ -151,6 +164,7 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
     resolvedRef.current = scenario.components;
     setResolvedComponents(scenario.components);
     setChecklist([]);
+    setLdrSamples([]);
     for (const comp of scenario.components) {
       if (comp.kind === "ldr") analogPinsRef.current[comp.pin] = analogPinsRef.current[comp.pin] ?? 512;
     }
@@ -198,6 +212,7 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
     setSerialLog([]);
     setPinValues({});
     setChecklist([]);
+    setLdrSamples([]);
     eventsRef.current = [];
     inputPinsRef.current = {};
     analogPinsRef.current = {};
@@ -287,6 +302,8 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
             greenOn={(pinValues[resolvedComponents[2]?.pin] ?? 0) > 0}
           />
         )}
+
+        {scenario.id === "ldr" && <LdrChart samples={ldrSamples} />}
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
