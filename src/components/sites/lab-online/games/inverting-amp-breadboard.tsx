@@ -422,18 +422,22 @@ function BatteryCell({
           </text>
         </>
       ) : (
-        <rect
-          x={0}
-          y={-10}
-          width={38}
-          height={20}
-          rx={3}
-          fill="none"
-          stroke="#211d35"
-          strokeWidth={1.5}
-          strokeDasharray="4 3"
-          opacity={0.45}
-        />
+        <>
+          <rect
+            x={0}
+            y={-10}
+            width={38}
+            height={20}
+            rx={3}
+            fill="#e7e2d1"
+            stroke="#211d35"
+            strokeWidth={1.5}
+            strokeDasharray="5 3"
+          />
+          <text x={19} y={4} fontSize={13} fontWeight={900} fill="#9c94ab" textAnchor="middle">
+            +
+          </text>
+        </>
       )}
     </g>
   );
