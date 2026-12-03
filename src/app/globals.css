@@ -223,10 +223,20 @@
   animation: flicker-warn 0.6s ease-in-out infinite;
 }
 
+@keyframes zap-ring {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.lab-zap-ring {
+  animation: zap-ring 0.6s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lab-current-flow,
   .lab-flicker-fast,
-  .lab-flicker-warn {
+  .lab-flicker-warn,
+  .lab-zap-ring {
     animation: none !important;
   }
 }

@@ -1,23 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import {
-  Plug,
-  Cpu,
-  Lightbulb,
-  Zap,
-  Cable,
-  RotateCcw,
-  Power,
-  PowerOff,
-  PartyPopper,
-  Info,
-  Activity,
-} from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { RotateCcw, Power, PowerOff, PartyPopper, Info, Activity, Hand } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const CLOSE_THRESHOLD = 70;
 const EMF_MAX_MV = 120;
+
+const W = 640;
+const H = 210;
+const WIRE_Y = 150;
+const MAX_GAP = 110;
+const COIL_START = { x: W / 2, y: 26 };
+
+function clamp(v: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, v));
+}
 
 function emfAt(distance: number, currentOn: boolean) {
   if (!currentOn) return 0;
@@ -28,15 +26,60 @@ function emfAt(distance: number, currentOn: boolean) {
 
 export function ACCurrentDetector() {
   const [currentOn, setCurrentOn] = useState(false);
-  const [distance, setDistance] = useState(0);
+  const [coilPos, setCoilPos] = useState(COIL_START);
+  const [zapKey, setZapKey] = useState(0);
+  const draggingRef = useRef(false);
+  const wasLitRef = useRef(false);
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  const distance = useMemo(() => {
+    const gap = clamp(Math.abs(coilPos.y - WIRE_Y), 0, MAX_GAP);
+    return Math.round((1 - gap / MAX_GAP) * 100);
+  }, [coilPos.y]);
 
   const closeEnough = distance >= CLOSE_THRESHOLD;
   const lit = currentOn && closeEnough;
   const emf = emfAt(distance, currentOn);
 
+  useEffect(() => {
+    if (lit && !wasLitRef.current) {
+      setZapKey((k) => k + 1);
+    }
+    wasLitRef.current = lit;
+  }, [lit]);
+
   function reset() {
     setCurrentOn(false);
-    setDistance(0);
+    setCoilPos(COIL_START);
+  }
+
+  function moveCoilFromClient(clientX: number, clientY: number) {
+    const rect = svgRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const scaleX = W / rect.width;
+    const scaleY = H / rect.height;
+    const x = clamp((clientX - rect.left) * scaleX, 30, W - 30);
+    const y = clamp((clientY - rect.top) * scaleY, 18, H - 12);
+    setCoilPos({ x, y });
+  }
+
+  function handlePointerDown(e: React.PointerEvent<SVGGElement>) {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    draggingRef.current = true;
+    moveCoilFromClient(e.clientX, e.clientY);
+  }
+  function handlePointerMove(e: React.PointerEvent<SVGGElement>) {
+    if (!draggingRef.current) return;
+    moveCoilFromClient(e.clientX, e.clientY);
+  }
+  function handlePointerUp() {
+    draggingRef.current = false;
+  }
+  function handleKeyDown(e: React.KeyboardEvent<SVGGElement>) {
+    if (e.key === "ArrowUp") setCoilPos((p) => ({ ...p, y: clamp(p.y - 8, 18, H - 12) }));
+    if (e.key === "ArrowDown") setCoilPos((p) => ({ ...p, y: clamp(p.y + 8, 18, H - 12) }));
+    if (e.key === "ArrowLeft") setCoilPos((p) => ({ ...p, x: clamp(p.x - 8, 30, W - 30) }));
+    if (e.key === "ArrowRight") setCoilPos((p) => ({ ...p, x: clamp(p.x + 8, 30, W - 30) }));
   }
 
   const graph = useMemo(() => {
@@ -81,105 +124,165 @@ export function ACCurrentDetector() {
         </button>
       </div>
 
-      <div className="relative mt-3 overflow-x-auto rounded-2xl border-2 border-[#211d35] bg-[#f6f5fb] p-5">
-        <div className="flex min-w-[720px] flex-wrap items-center justify-between gap-3">
-          <ComponentBox label="Nguồn 12V DC">
-            <Plug className="size-7 text-[#4f46e5]" />
-          </ComponentBox>
-          <ComponentBox label="T1 (NPN C1815)">
-            <Cpu className="size-7 text-[#5b5568]" />
-          </ComponentBox>
-          <ComponentBox label="T2 (NPN C1815)">
-            <Cpu className="size-7 text-[#5b5568]" />
-          </ComponentBox>
-          <ComponentBox label="Rc (330 Ω)">
-            <Zap className="size-7 text-[#f59e0b]" />
-          </ComponentBox>
-          <div className="flex flex-col items-center gap-1.5">
+      {/* Static schematic strip — power source, transistors, resistor, LED */}
+      <div className="mt-3 overflow-hidden rounded-2xl border-2 border-[#211d35] bg-[#f6f5fb]">
+        <svg viewBox="0 0 640 92" className="block w-full" aria-hidden>
+          <path
+            d="M 60 46 L 150 46 M 185 46 L 270 46 M 305 46 L 390 46 M 425 46 L 480 46"
+            fill="none"
+            stroke="#b9b4c4"
+            strokeWidth={3}
+          />
+          <PowerAdapterGlyph x={30} y={46} />
+          <TransistorGlyph x={167} y={46} label="T1" />
+          <TransistorGlyph x={287} y={46} label="T2" />
+          <ResistorGlyph x={358} y={46} />
+          <LedGlyph x={505} y={46} lit={lit} />
+        </svg>
+      </div>
+
+      {/* Interactive workbench — drag the coil close to the AC wire */}
+      <div className="relative mt-3 overflow-hidden rounded-2xl border-2 border-[#211d35] bg-[#f6f5fb]">
+        <svg
+          ref={svgRef}
+          viewBox={`0 0 ${W} ${H}`}
+          className="block w-full touch-none select-none"
+        >
+          <defs>
+            <linearGradient id="field-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f59e0b" stopOpacity={0} />
+              <stop offset="50%" stopColor="#f59e0b" stopOpacity={0.4} />
+              <stop offset="100%" stopColor="#f59e0b" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+
+          <text x={14} y={20} fontSize={11} fontWeight={700} fill="#5b5568">
+            Dây dẫn điện xoay chiều 220V
+          </text>
+
+          {/* Magnetic field zone around the wire */}
+          <rect
+            x={0}
+            y={WIRE_Y - MAX_GAP}
+            width={W}
+            height={MAX_GAP * 2}
+            fill="url(#field-grad)"
+            opacity={currentOn ? 1 : 0}
+            className={cn("transition-opacity duration-300", currentOn && "animate-pulse")}
+          />
+
+          {/* detection threshold band */}
+          <rect
+            x={0}
+            y={WIRE_Y - MAX_GAP * (1 - CLOSE_THRESHOLD / 100)}
+            width={W}
+            height={MAX_GAP * (1 - CLOSE_THRESHOLD / 100) * 2}
+            fill="none"
+            stroke="#16a34a"
+            strokeDasharray="6 5"
+            strokeWidth={1.5}
+            opacity={0.55}
+          />
+          <text
+            x={W - 10}
+            y={WIRE_Y - MAX_GAP * (1 - CLOSE_THRESHOLD / 100) - 6}
+            fontSize={10}
+            fontWeight={700}
+            fill="#16a34a"
+            textAnchor="end"
+            opacity={0.8}
+          >
+            Vùng phát hiện
+          </text>
+
+          {/* The wire itself */}
+          <line x1={0} y1={WIRE_Y} x2={W} y2={WIRE_Y} stroke="#211d35" strokeWidth={6} strokeLinecap="round" />
+          <line x1={0} y1={WIRE_Y} x2={W} y2={WIRE_Y} stroke="#4b4660" strokeWidth={2} strokeLinecap="round" />
+          {currentOn && (
+            <line
+              x1={0}
+              y1={WIRE_Y}
+              x2={W}
+              y2={WIRE_Y}
+              stroke="#fde68a"
+              strokeWidth={3}
+              strokeDasharray="10 14"
+              strokeLinecap="round"
+              className="lab-current-flow"
+              style={{ animationDuration: "0.5s" }}
+            />
+          )}
+
+          {/* Draggable induction coil */}
+          <g
+            tabIndex={0}
+            role="slider"
+            aria-label="Cuộn cảm L — kéo lại gần dây dẫn"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={distance}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onKeyDown={handleKeyDown}
+            className="cursor-grab outline-none active:cursor-grabbing"
+            transform={`translate(${coilPos.x}, ${coilPos.y})`}
+          >
             {lit && (
-              <span
-                className="absolute size-16 -translate-y-1 rounded-full bg-[#fde68a]"
-                style={{ animation: "glow-pulse 1.4s ease-in-out infinite" }}
+              <circle
+                key={zapKey}
+                r={10}
+                fill="none"
+                stroke="#16a34a"
+                strokeWidth={3}
+                className="lab-zap-ring [transform-box:fill-box] [transform-origin:center]"
               />
             )}
-            <span
+            <circle
+              r={22 + (distance / 100) * 10}
+              fill={lit ? "#86efac" : "#fde68a"}
+              opacity={currentOn ? 0.18 + (distance / 100) * 0.5 : 0.08}
               className={cn(
-                "flex size-14 items-center justify-center rounded-full border-2 border-[#211d35] bg-white",
-                lit && "bg-[#fef3c7]"
-              )}
-            >
-              <Lightbulb
-                className={cn("size-8", lit ? "fill-[#f59e0b] text-[#f59e0b]" : "text-[#9c94ab]")}
-              />
-            </span>
-            <span className="text-xs font-bold text-[#5b5568]">LED Đ</span>
-          </div>
-        </div>
-
-        <div className="mt-6 min-w-[720px]">
-          <p className="mb-2 text-center text-xs font-bold text-[#5b5568]">
-            Dây dẫn điện xoay chiều 220V
-          </p>
-          <div className="relative flex items-center gap-3">
-            <Cable
-              className={cn(
-                "size-5 shrink-0",
-                currentOn ? "text-[#f59e0b]" : "text-[#9c94ab]"
+                "[transform-box:fill-box] [transform-origin:center] transition-all duration-150",
+                lit && "animate-[glow-pulse_1.2s_ease-in-out_infinite]"
               )}
             />
-            <div className="relative h-1.5 flex-1 rounded-full bg-[#211d35]">
-              {currentOn && (
-                <span
-                  className="absolute inset-0 rounded-full bg-[#fde68a] lab-current-flow"
-                  style={{ animationDuration: "0.5s" }}
-                />
-              )}
-            </div>
-            <div
-              className="absolute flex flex-col items-center transition-all duration-200"
-              style={{ left: `${10 + distance * 0.75}%`, top: distance >= 50 ? -6 : -34 }}
-            >
-              <span className="rounded-lg border-2 border-[#211d35] bg-white px-2 py-1 text-[11px] font-bold whitespace-nowrap shadow-[2px_2px_0px_#211d35]">
-                Cuộn cảm L (13 µH)
-              </span>
-            </div>
-          </div>
+            <InductorGlyph />
+            <rect
+              x={-46}
+              y={30}
+              width={92}
+              height={20}
+              rx={6}
+              fill="white"
+              stroke="#211d35"
+              strokeWidth={1.5}
+            />
+            <text x={0} y={44} fontSize={11} fontWeight={700} fill="#211d35" textAnchor="middle">
+              Cuộn cảm L (13 µH)
+            </text>
+          </g>
+        </svg>
+
+        <div className="pointer-events-none absolute right-3 bottom-2 flex items-center gap-1.5 rounded-full border-2 border-[#211d35] bg-white/90 px-2.5 py-1 text-[10px] font-bold text-[#5b5568] shadow-[2px_2px_0px_#211d35]">
+          <Hand className="size-3 text-[#4f46e5]" />
+          Kéo cuộn cảm bằng chuột/ngón tay
         </div>
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <div>
-          <button
-            type="button"
-            onClick={() => setCurrentOn((v) => !v)}
-            className={cn(
-              "inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#211d35] px-4 py-2 text-sm font-bold text-[#211d35] shadow-[3px_3px_0px_#211d35] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#211d35] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#211d35]",
-              currentOn ? "bg-[#fee2e2]" : "bg-[#4f46e5] text-white"
-            )}
-          >
-            {currentOn ? <PowerOff className="size-4" /> : <Power className="size-4" />}
-            Dòng điện xoay chiều trong dây dẫn: {currentOn ? "Bật" : "Tắt"}
-          </button>
-        </div>
-
-        <div>
-          <div className="flex items-center justify-between text-sm font-bold text-[#211d35]">
-            <span>Khoảng cách cuộn cảm L tới dây dẫn</span>
-          </div>
-          <div className="mt-1.5 flex items-center gap-2">
-            <span className="text-[11px] font-bold text-[#8a8396]">Xa</span>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={1}
-              value={distance}
-              onChange={(e) => setDistance(Number(e.target.value))}
-              className="w-full accent-[#4f46e5]"
-            />
-            <span className="text-[11px] font-bold text-[#8a8396]">Gần</span>
-          </div>
-        </div>
+      <div className="mt-5">
+        <button
+          type="button"
+          onClick={() => setCurrentOn((v) => !v)}
+          className={cn(
+            "inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#211d35] px-4 py-2 text-sm font-bold text-[#211d35] shadow-[3px_3px_0px_#211d35] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#211d35] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#211d35]",
+            currentOn ? "bg-[#fee2e2]" : "bg-[#4f46e5] text-white"
+          )}
+        >
+          {currentOn ? <PowerOff className="size-4" /> : <Power className="size-4" />}
+          Dòng điện xoay chiều trong dây dẫn: {currentOn ? "Bật" : "Tắt"}
+        </button>
       </div>
 
       <div className="mt-4 rounded-xl border-2 border-[#211d35] bg-white p-3">
@@ -266,8 +369,8 @@ export function ACCurrentDetector() {
         {currentOn && !closeEnough && (
           <>
             <Info className="size-4 text-[#d97706]" />
-            LED chưa sáng — cuộn cảm L còn quá xa dây dẫn. Trong thực tế, muốn phát hiện dòng điện
-            phải đưa L đến đủ gần dây dẫn để suất điện động cảm ứng đủ lớn làm mở hai transistor.
+            LED chưa sáng — cuộn cảm L còn quá xa dây dẫn. Hãy kéo cuộn cảm lại gần dây dẫn hơn để
+            suất điện động cảm ứng đủ lớn làm mở hai transistor.
           </>
         )}
       </div>
@@ -275,11 +378,102 @@ export function ACCurrentDetector() {
   );
 }
 
-function ComponentBox({ label, children }: { label: string; children: React.ReactNode }) {
+function PowerAdapterGlyph({ x, y }: { x: number; y: number }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-[#211d35] bg-white px-3 py-2.5 shadow-[2px_2px_0px_#211d35]">
-      {children}
-      <span className="px-1 text-center text-xs font-bold text-[#5b5568]">{label}</span>
-    </div>
+    <g transform={`translate(${x}, ${y})`}>
+      <rect x={-22} y={-18} width={44} height={36} rx={6} fill="#2b2b33" stroke="#211d35" strokeWidth={1.5} />
+      <circle cx={0} cy={-4} r={4} fill="#f59e0b" />
+      <text x={0} y={13} fontSize={9} fontWeight={700} fill="white" textAnchor="middle">
+        12V
+      </text>
+      <line x1={-22} y1={6} x2={-34} y2={6} stroke="#211d35" strokeWidth={3} />
+      <circle cx={-36} cy={6} r={2.5} fill="#211d35" />
+      <text x={0} y={34} fontSize={10} fontWeight={700} fill="#5b5568" textAnchor="middle">
+        Nguồn 12V DC
+      </text>
+    </g>
+  );
+}
+
+function TransistorGlyph({ x, y, label }: { x: number; y: number; label: string }) {
+  return (
+    <g transform={`translate(${x}, ${y})`}>
+      <path
+        d="M -14 10 L -14 -2 Q -14 -16 0 -16 Q 14 -16 14 -2 L 14 10 Z"
+        fill="#2b2b33"
+        stroke="#111018"
+        strokeWidth={1.5}
+      />
+      <circle cx={0} cy={-6} r={2} fill="#4b4660" />
+      <line x1={-7} y1={10} x2={-7} y2={22} stroke="#c9a227" strokeWidth={2} />
+      <line x1={0} y1={10} x2={0} y2={22} stroke="#c9a227" strokeWidth={2} />
+      <line x1={7} y1={10} x2={7} y2={22} stroke="#c9a227" strokeWidth={2} />
+      <text x={0} y={36} fontSize={10} fontWeight={700} fill="#5b5568" textAnchor="middle">
+        {label} (C1815)
+      </text>
+    </g>
+  );
+}
+
+function ResistorGlyph({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x}, ${y})`}>
+      <rect x={-23} y={-11} width={46} height={22} rx={9} fill="#e8d9b5" stroke="#211d35" strokeWidth={1.5} />
+      <rect x={-11} y={-11} width={4} height={22} fill="#f97316" />
+      <rect x={-3} y={-11} width={4} height={22} fill="#f97316" />
+      <rect x={5} y={-11} width={4} height={22} fill="#92400e" />
+      <rect x={15} y={-11} width={4} height={22} fill="#d4af37" />
+      <text x={0} y={34} fontSize={10} fontWeight={700} fill="#5b5568" textAnchor="middle">
+        Rc (330 Ω)
+      </text>
+    </g>
+  );
+}
+
+function LedGlyph({ x, y, lit }: { x: number; y: number; lit: boolean }) {
+  return (
+    <g transform={`translate(${x}, ${y})`}>
+      {lit && (
+        <circle
+          r={22}
+          fill="#fde68a"
+          className="[transform-box:fill-box] [transform-origin:center]"
+          style={{ animation: "glow-pulse 1.2s ease-in-out infinite" }}
+        />
+      )}
+      <path
+        d="M -11 10 L -11 -3 Q -11 -17 0 -17 Q 11 -17 11 -3 L 11 10 Z"
+        fill={lit ? "#f59e0b" : "#cbd5e1"}
+        stroke="#211d35"
+        strokeWidth={1.5}
+      />
+      <line x1={-5} y1={10} x2={-5} y2={22} stroke="#8a8396" strokeWidth={2} />
+      <line x1={5} y1={10} x2={5} y2={26} stroke="#8a8396" strokeWidth={2} />
+      <text x={0} y={38} fontSize={10} fontWeight={700} fill="#5b5568" textAnchor="middle">
+        LED Đ
+      </text>
+    </g>
+  );
+}
+
+function InductorGlyph() {
+  const loopXs = [-24, -12, 0, 12, 24];
+  return (
+    <g>
+      <line x1={-36} y1={0} x2={36} y2={0} stroke="#211d35" strokeWidth={2} />
+      {loopXs.map((cx) => (
+        <ellipse
+          key={cx}
+          cx={cx}
+          cy={0}
+          rx={6.5}
+          ry={12}
+          fill="none"
+          stroke="#b45309"
+          strokeWidth={3}
+        />
+      ))}
+      <circle cx={0} cy={-22} r={5} fill="#211d35" />
+    </g>
   );
 }
