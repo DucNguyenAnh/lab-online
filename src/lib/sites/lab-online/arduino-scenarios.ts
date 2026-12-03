@@ -4,7 +4,15 @@
 // students only write the sketch, which is the point of the reference
 // site's "Lập trình Arduino" category.
 
-export type ComponentKind = "led" | "button" | "pir" | "buzzer";
+export type ComponentKind = "led" | "button" | "pir" | "buzzer" | "ldr";
+
+// Pin 14 is the internal number for A0 (real Arduino Uno numbering continues
+// right after the digital pins 0-13), shown to students as "A0".
+export const PIN_LABELS: Record<number, string> = { 14: "A0" };
+
+function pinLabel(pin: number): string {
+  return PIN_LABELS[pin] ?? String(pin);
+}
 
 export interface BoardComponent {
   kind: ComponentKind;
@@ -16,7 +24,7 @@ export interface BoardComponent {
 }
 
 export function componentLabel(comp: BoardComponent): string {
-  return `${comp.name} — chân ${comp.pin}`;
+  return `${comp.name} — chân ${pinLabel(comp.pin)}`;
 }
 
 export interface PinEvent {
@@ -163,7 +171,83 @@ void loop() {
   hasChecker: true,
 };
 
-export const ARDUINO_SCENARIOS: ArduinoScenario[] = [BLINK_SCENARIO, TRAFFIC_SCENARIO, PIR_SCENARIO];
+export const LDR_SCENARIO: ArduinoScenario = {
+  id: "ldr",
+  title: "Tự động điều chỉnh độ sáng LED theo môi trường",
+  shortLabel: "Đèn tự động theo ánh sáng",
+  summary:
+    "Đọc giá trị điện trở quang (ĐTQ) qua cổng tương tự A0 rồi điều chế độ rộng xung (PWM) để tự động tăng/giảm độ sáng LED theo ánh sáng môi trường — đúng mã nguồn mẫu của Bài 26.",
+  components: [
+    { kind: "led", pin: 13, name: "LED hiệu chuẩn (LED_BUILTIN)", color: "#f59e0b" },
+    { kind: "ldr", pin: 14, name: "Điện trở quang (ĐTQ)" },
+    { kind: "led", pin: 9, name: "LED chiếu sáng", color: "#fde68a" },
+  ],
+  starterCode: `// Khai báo các hằng số
+const int sensorPin = A0; // Chân nối với điện trở quang
+const int ledPin = 9;     // Chân nối với LED
+// Khởi tạo các biến số
+int sensorValue = 0;      // Giá trị đọc từ điện trở quang (ĐTQ)
+int sensorMin = 1023;     // Giá trị khi ĐTQ được chiếu sáng yếu nhất
+int sensorMax = 0;        // Giá trị khi ĐTQ được chiếu sáng mạnh nhất
+
+void setup(){
+  // Dùng LED trên bo để báo hiệu quá trình hiệu chuẩn điện trở quang
+  pinMode(LED_BUILTIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Tiến hành thủ tục hiệu chuẩn ĐTQ trong 5s đầu tiên
+  calib();
+  // Đọc giá trị trên ĐTQ
+  sensorValue = analogRead(sensorPin);
+  // Ánh xạ giá trị đọc được sang dải giá trị đã hiệu chuẩn
+  sensorValue = map(sensorValue, sensorMin, sensorMax, 255, 0);
+  // Xử lí trường hợp giá trị ĐTQ nằm ngoài dải hiệu chuẩn
+  sensorValue = constrain(sensorValue, 0, 255);
+  // Xuất ra tín hiệu điều chế độ rộng xung để điều chỉnh độ sáng thích hợp cho LED
+  analogWrite(ledPin, sensorValue);
+  delay(50);
+  Serial.println(sensorValue);
+}
+
+void calib() {
+  // Báo hiệu bắt đầu hiệu chuẩn điện trở quang, bật sáng LED
+  digitalWrite(LED_BUILTIN, HIGH);
+  // Quá trình hiệu chuẩn diễn ra trong 5s, bao gồm 2 hành động:
+  // - Che kín điện trở quang;
+  // - Ngừng che, rọi trực tiếp đèn pin/flash vào điện trở quang
+  while (millis() < 5000) {
+    sensorValue = analogRead(sensorPin);
+    // Ghi lại giá trị khi ĐTQ được chiếu sáng yếu nhất
+    if (sensorValue > sensorMax) {
+      sensorMax = sensorValue;
+    }
+    // Ghi lại giá trị khi ĐTQ được chiếu sáng mạnh nhất
+    if (sensorValue < sensorMin) {
+      sensorMin = sensorValue;
+    }
+    delay(50);
+  }
+  // Báo hiệu kết thúc quá trình hiệu chuẩn, tắt LED
+  digitalWrite(LED_BUILTIN, LOW);
+}
+`,
+  instructions: [
+    "Trong 5 giây đầu tiên (LED_BUILTIN sáng), kéo thanh trượt ĐTQ xuống thấp nhất rồi lên cao nhất ít nhất một lần — đó là bước hiệu chuẩn (calib) xác định giá trị sáng nhất/tối nhất.",
+    "Sau khi hiệu chuẩn xong (LED_BUILTIN tắt), kéo thanh trượt ĐTQ để mô phỏng ánh sáng môi trường thay đổi và quan sát LED chiếu sáng mờ/sáng dần theo chiều ngược lại.",
+    "Theo dõi Serial Monitor để xem giá trị PWM (0–255) thực tế được ghi ra chân 9 sau khi map() và constrain().",
+    "Thử đổi map(sensorValue, sensorMin, sensorMax, 255, 0) thành (..., 0, 255) rồi chạy lại để xem chiều sáng/tối bị đảo ngược.",
+  ],
+  hasChecker: false,
+};
+
+export const ARDUINO_SCENARIOS: ArduinoScenario[] = [
+  BLINK_SCENARIO,
+  TRAFFIC_SCENARIO,
+  PIR_SCENARIO,
+  LDR_SCENARIO,
+];
 
 export function getScenario(id: string): ArduinoScenario {
   return ARDUINO_SCENARIOS.find((s) => s.id === id) ?? BLINK_SCENARIO;

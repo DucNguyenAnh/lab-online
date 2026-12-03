@@ -39,6 +39,7 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
   const simTimeRef = useRef(0);
   const speedRef = useRef<number>(1);
   const inputPinsRef = useRef<Record<number, number>>({});
+  const analogPinsRef = useRef<Record<number, number>>({});
   const eventsRef = useRef<PinEvent[]>([]);
   const pinModeCallsRef = useRef<PinModeCall[]>([]);
   const resolvedRef = useRef<BoardComponent[]>(scenario.components);
@@ -150,10 +151,14 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
     resolvedRef.current = scenario.components;
     setResolvedComponents(scenario.components);
     setChecklist([]);
+    for (const comp of scenario.components) {
+      if (comp.kind === "ldr") analogPinsRef.current[comp.pin] = analogPinsRef.current[comp.pin] ?? 512;
+    }
     setPinValues((prev) => {
       const next: Record<number, number> = {};
       for (const comp of scenario.components) {
         if (comp.kind === "button" || comp.kind === "pir") next[comp.pin] = prev[comp.pin] ?? 0;
+        if (comp.kind === "ldr") next[comp.pin] = analogPinsRef.current[comp.pin];
       }
       return next;
     });
@@ -164,7 +169,7 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
         digitalWrite: (pin, value) => recordWrite(pin, value ? 1 : 0),
         digitalRead: (pin) => inputPinsRef.current[pin] ?? 0,
         analogWrite: (pin, value) => recordWrite(pin, value),
-        analogRead: () => 512,
+        analogRead: (pin) => analogPinsRef.current[pin] ?? 512,
         millis: () => simTimeRef.current,
         print: (text) => queueLog(text),
         println: (text) => queueLog(text + "\n"),
@@ -195,9 +200,15 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
     setChecklist([]);
     eventsRef.current = [];
     inputPinsRef.current = {};
+    analogPinsRef.current = {};
     pinModeCallsRef.current = [];
     resolvedRef.current = scenario.components;
     setResolvedComponents(scenario.components);
+  }
+
+  function handleSetAnalogInput(pin: number, value: number) {
+    analogPinsRef.current[pin] = value;
+    setPinValues((prev) => ({ ...prev, [pin]: value }));
   }
 
   function handleToggleInput(pin: number) {
@@ -266,6 +277,7 @@ export function ArduinoIde({ scenario }: { scenario: ArduinoScenario }) {
           scenario={{ ...scenario, components: resolvedComponents }}
           pinValues={pinValues}
           onToggleInput={handleToggleInput}
+          onSetAnalogInput={handleSetAnalogInput}
         />
 
         {scenario.id === "traffic" && (

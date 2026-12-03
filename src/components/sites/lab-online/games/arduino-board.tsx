@@ -1,7 +1,12 @@
 "use client";
 
 import { Volume2 } from "lucide-react";
-import { componentLabel, type ArduinoScenario, type BoardComponent } from "@/lib/sites/lab-online/arduino-scenarios";
+import {
+  componentLabel,
+  PIN_LABELS,
+  type ArduinoScenario,
+  type BoardComponent,
+} from "@/lib/sites/lab-online/arduino-scenarios";
 import { cn } from "@/lib/utils";
 
 function ledBrightness(raw: number | undefined): number {
@@ -9,7 +14,9 @@ function ledBrightness(raw: number | undefined): number {
   return raw > 1 ? Math.min(1, raw / 255) : Math.min(1, raw);
 }
 
-const DIGITAL_PINS: (number | "GND")[] = ["GND", 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
+// Pin 14 is the internal number for A0 (real Arduino Uno numbering continues
+// right after the digital pins), shown on the header as "A0" via PIN_LABELS.
+const DIGITAL_PINS: (number | "GND")[] = ["GND", 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 14];
 const WIRE_COLORS = ["#3b82f6", "#ec4899", "#a855f7", "#f97316", "#14b8a6", "#eab308"];
 
 const HEADER_X0 = 70;
@@ -96,14 +103,50 @@ function PirPart({ x, active }: { x: number; active: boolean }) {
   );
 }
 
+function LdrPart({ x, value }: { x: number; value: number }) {
+  const brightness = Math.min(1, Math.max(0, value / 1023));
+  return (
+    <g>
+      <line x1={x} y1={213} x2={x} y2={224} stroke="#78716c" strokeWidth={1.5} />
+      <circle
+        cx={x}
+        cy={232}
+        r={11}
+        fill={`rgba(253, 230, 138, ${0.25 + brightness * 0.6})`}
+        stroke="#78716c"
+        strokeWidth={1}
+      />
+      <path
+        d={`M ${x - 5} 227 L ${x + 5} 237 M ${x - 5} 237 L ${x + 5} 227`}
+        stroke="#78716c"
+        strokeWidth={1.3}
+      />
+      {[-1, 0, 1].map((k) => (
+        <line
+          key={k}
+          x1={x + k * 6}
+          y1={218}
+          x2={x + k * 9}
+          y2={210}
+          stroke="#f59e0b"
+          strokeWidth={1.2}
+          opacity={0.3 + brightness * 0.7}
+        />
+      ))}
+    </g>
+  );
+}
+
 export function ArduinoBoard({
   scenario,
   pinValues,
   onToggleInput,
+  onSetAnalogInput,
 }: {
   scenario: ArduinoScenario;
   pinValues: Record<number, number>;
   onToggleInput: (pin: number) => void;
+  onSetAnalogInput?: (pin: number, value: number) => void;
 }) {
   const n = scenario.components.length;
 
@@ -116,7 +159,7 @@ export function ArduinoBoard({
             key={comp.pin}
             fromX={padX(comp.pin)}
             toX={compX(i, n)}
-            toY={comp.kind === "led" || comp.kind === "buzzer" ? 215 : comp.kind === "pir" ? 213 : 215}
+            toY={comp.kind === "led" || comp.kind === "buzzer" ? 215 : comp.kind === "pir" || comp.kind === "ldr" ? 213 : 215}
             color={WIRE_COLORS[i % WIRE_COLORS.length]}
           />
         ))}
@@ -135,7 +178,7 @@ export function ArduinoBoard({
               <line x1={x} y1={6} x2={x} y2={14} stroke="#d4d4d8" strokeWidth={1.5} />
               <circle cx={x} cy={4} r={used ? 3 : 2} fill={used ? "#fde68a" : "#d4d4d8"} />
               <text x={x} y={30} fontSize={6.5} fill="#d1fae5" textAnchor="middle" fontWeight={used ? 800 : 400}>
-                {p}
+                {typeof p === "number" ? (PIN_LABELS[p] ?? p) : p}
               </text>
             </g>
           );
@@ -179,13 +222,16 @@ export function ArduinoBoard({
           if (comp.kind === "button") {
             return <ButtonPart key={comp.pin} x={x} active={value === 1} />;
           }
+          if (comp.kind === "ldr") {
+            return <LdrPart key={comp.pin} x={x} value={value} />;
+          }
           return <PirPart key={comp.pin} x={x} active={value === 1} />;
         })}
       </svg>
 
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 px-1">
         {scenario.components.map((comp, i) => {
-          const value = pinValues[comp.pin] ?? 0;
+          const value = pinValues[comp.pin] ?? (comp.kind === "ldr" ? 512 : 0);
           const isOutput = comp.kind === "led" || comp.kind === "buzzer";
           const brightness = ledBrightness(value);
           const on = isOutput ? brightness > 0.03 : value === 1;
@@ -199,6 +245,20 @@ export function ArduinoBoard({
               {isOutput ? (
                 <span className={cn("font-semibold", on ? "text-[#86efac]" : "text-[#64748b]")}>
                   {on ? `đang sáng${brightness < 0.95 ? ` (${Math.round(brightness * 100)}%)` : ""}` : "đang tắt"}
+                </span>
+              ) : comp.kind === "ldr" ? (
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[10px] font-semibold text-[#64748b]">Tối</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1023}
+                    value={value}
+                    onChange={(e) => onSetAnalogInput?.(comp.pin, Number(e.target.value))}
+                    className="h-1.5 w-28 accent-[#f59e0b]"
+                  />
+                  <span className="text-[10px] font-semibold text-[#64748b]">Sáng</span>
+                  <span className="font-mono font-semibold text-[#cbd5e1]">{value}</span>
                 </span>
               ) : (
                 <button

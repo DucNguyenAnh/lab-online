@@ -41,7 +41,25 @@ export const practices: Practice[] = [
     subject: "Công nghệ - Tin học",
     grade: "Lớp 12",
     summary:
-      "Viết mã Arduino thật (setup/loop, digitalWrite, digitalRead, delay, Serial…) và chạy mô phỏng ngay trên trình duyệt qua 3 bài: nhấp nháy LED, điều khiển đèn giao thông và cảm biến chuyển động PIR.",
+      "Viết mã Arduino thật (setup/loop, digitalWrite, digitalRead, delay, Serial…) và chạy mô phỏng ngay trên trình duyệt qua 4 bài: nhấp nháy LED, điều khiển đèn giao thông, cảm biến chuyển động PIR và đèn tự động theo ánh sáng.",
+    status: "ready",
+  },
+  {
+    slug: "mach-phat-hien-dong-dien-xoay-chieu",
+    title: "Mạch phát hiện dòng điện xoay chiều",
+    subject: "Công nghệ - Điện tử",
+    grade: "Lớp 12",
+    summary:
+      "Bật dòng điện trong một dây dẫn, đưa cuộn cảm L lại gần để khảo sát hiện tượng cảm ứng điện từ làm sáng LED — đúng mạch thực hành của Bài 17.",
+    status: "ready",
+  },
+  {
+    slug: "mach-khuech-dai-dao",
+    title: "Mạch khuếch đại đảo (LM741)",
+    subject: "Công nghệ - Điện tử",
+    grade: "Lớp 12",
+    summary:
+      "Chọn số pin 1,5V và cực tính để tạo U_vào, cấp nguồn ±12V cho IC LM741 rồi đo U_ra trên đồng hồ vạn năng — đúng quy trình thực hành của Bài 20.",
     status: "ready",
   },
 ];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Cpu, Lightbulb, Radar, TrafficCone } from "lucide-react";
+import { Cpu, Lightbulb, Radar, Sun, TrafficCone } from "lucide-react";
 import { Callout } from "@/components/sites/lab-online/callout";
 import { ArduinoIde } from "@/components/sites/lab-online/games/arduino-ide";
 import { ARDUINO_SCENARIOS, type ArduinoScenario } from "@/lib/sites/lab-online/arduino-scenarios";
@@ -11,6 +11,7 @@ const SCENARIO_ICONS: Record<string, React.ComponentType<{ className?: string }>
   blink: Lightbulb,
   traffic: TrafficCone,
   pir: Radar,
+  ldr: Sun,
 };
 
 export function ArduinoLabPractice() {
@@ -68,6 +69,11 @@ export function ArduinoLabPractice() {
             <li className="flex gap-2">
               <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#211d35]" />
               Thiết kế logic điều khiển cho đèn giao thông và cảm biến chuyển động PIR.
+            </li>
+            <li className="flex gap-2">
+              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#211d35]" />
+              Sử dụng analogRead, map, constrain, analogWrite để tự động điều chỉnh độ sáng LED theo
+              cảm biến ánh sáng (điện trở quang).
             </li>
           </ul>
         </Callout>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Callout } from "@/components/sites/lab-online/callout";
 import { SequencePuzzle } from "@/components/sites/lab-online/games/sequence-puzzle";
 import { assetPath } from "@/lib/sites/lab-online/asset-path";
@@ -130,6 +131,18 @@ export function Bai17Content() {
             { id: "b5", label: "Báo cáo kết quả thực hiện" },
           ]}
         />
+      </div>
+
+      <div className="mt-5 rounded-2xl border-2 border-[#211d35] bg-[#eef2ff] p-5 text-center shadow-[3px_3px_0px_#211d35]">
+        <p className="text-sm leading-relaxed text-[#211d35]">
+          Muốn tự tay thử nghiệm mạch dò dòng điện này?
+        </p>
+        <Link
+          href="/labs/mach-phat-hien-dong-dien-xoay-chieu"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border-2 border-[#211d35] bg-[#4f46e5] px-5 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0px_#211d35] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#211d35]"
+        >
+          Vào Phòng thực hành ảo: Mạch phát hiện dòng điện xoay chiều
+        </Link>
       </div>
 
       <SectionHeading>IV — Tổng kết, đánh giá kết quả thực hành</SectionHeading>

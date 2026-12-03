@@ -7,6 +7,8 @@ import { StaircaseCircuitPractice } from "@/components/sites/lab-online/practice
 import { OhmLawPractice } from "@/components/sites/lab-online/practices/ohm-law-page";
 import { LogicGatesPractice } from "@/components/sites/lab-online/practices/logic-gates-page";
 import { ArduinoLabPractice } from "@/components/sites/lab-online/practices/arduino-lab-page";
+import { ACCurrentDetectorPractice } from "@/components/sites/lab-online/practices/ac-current-detector-page";
+import { InvertingAmpPractice } from "@/components/sites/lab-online/practices/inverting-amp-page";
 import { practices, getPracticeBySlug } from "@/lib/sites/lab-online/practices";
 
 const CONTENT: Record<string, React.ComponentType> = {
@@ -14,6 +16,8 @@ const CONTENT: Record<string, React.ComponentType> = {
   "dinh-luat-ohm": OhmLawPractice,
   "dien-tu-so": LogicGatesPractice,
   "lap-trinh-arduino": ArduinoLabPractice,
+  "mach-phat-hien-dong-dien-xoay-chieu": ACCurrentDetectorPractice,
+  "mach-khuech-dai-dao": InvertingAmpPractice,
 };
 
 export function generateStaticParams() {

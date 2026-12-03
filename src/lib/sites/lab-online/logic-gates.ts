@@ -224,6 +224,15 @@ export const CHALLENGES: Challenge[] = [
     outputLabels: ["SUM", "CARRY"],
     target: ([a, b]) => [a !== b, a && b],
   },
+  {
+    id: "fire-alarm",
+    title: "Mạch báo cháy (Bài 23)",
+    description:
+      "Khói (A) và Nhiệt (B) là tín hiệu từ hai cảm biến (1 = có phát hiện). Thiết kế mạch sao cho: LED (Y1) chỉ sáng khi CẢ HAI cảm biến cùng phát hiện (khói và nhiệt); Còi (Y2) kêu khi có khói HOẶC khi cảm biến nhiệt KHÔNG phát hiện (vì cảm biến nhiệt dùng trong bài có lối ra ở mức cao khi chưa có cháy, nên cần thêm cổng NOT trước khi đưa vào cổng OR).",
+    inputLabels: ["Khói (A)", "Nhiệt (B)"],
+    outputLabels: ["LED (Y1)", "Còi (Y2)"],
+    target: ([a, b]) => [a && b, a || !b],
+  },
 ];
 
 export function allCombinations(count: number): boolean[][] {
