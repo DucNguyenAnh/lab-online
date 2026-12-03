@@ -15,6 +15,20 @@ import { Bai9Content } from "@/components/sites/lab-online/lessons/bai-9";
 import { Bai10Content } from "@/components/sites/lab-online/lessons/bai-10";
 import { Bai11Content } from "@/components/sites/lab-online/lessons/bai-11";
 import { Bai12Content } from "@/components/sites/lab-online/lessons/bai-12";
+import { Bai13Content } from "@/components/sites/lab-online/lessons/bai-13";
+import { Bai14Content } from "@/components/sites/lab-online/lessons/bai-14";
+import { Bai15Content } from "@/components/sites/lab-online/lessons/bai-15";
+import { Bai16Content } from "@/components/sites/lab-online/lessons/bai-16";
+import { Bai17Content } from "@/components/sites/lab-online/lessons/bai-17";
+import { Bai18Content } from "@/components/sites/lab-online/lessons/bai-18";
+import { Bai19Content } from "@/components/sites/lab-online/lessons/bai-19";
+import { Bai20Content } from "@/components/sites/lab-online/lessons/bai-20";
+import { Bai21Content } from "@/components/sites/lab-online/lessons/bai-21";
+import { Bai22Content } from "@/components/sites/lab-online/lessons/bai-22";
+import { Bai23Content } from "@/components/sites/lab-online/lessons/bai-23";
+import { Bai24Content } from "@/components/sites/lab-online/lessons/bai-24";
+import { Bai25Content } from "@/components/sites/lab-online/lessons/bai-25";
+import { Bai26Content } from "@/components/sites/lab-online/lessons/bai-26";
 import { lessons, getLessonBySlug } from "@/lib/sites/lab-online/lessons";
 
 const CONTENT: Record<string, React.ComponentType> = {
@@ -30,6 +44,20 @@ const CONTENT: Record<string, React.ComponentType> = {
   "bai-10-thiet-ke-va-lap-dat-mach-dien-dieu-khien-trong-gia-dinh": Bai10Content,
   "bai-11-an-toan-dien": Bai11Content,
   "bai-12-tiet-kiem-dien-nang": Bai12Content,
+  "bai-13-khai-quat-ve-ki-thuat-dien-tu": Bai13Content,
+  "bai-14-nganh-nghe-va-dich-vu-trong-linh-vuc-ki-thuat-dien-tu": Bai14Content,
+  "bai-15-dien-tro-tu-dien-va-cuon-cam": Bai15Content,
+  "bai-16-diode-transistor-va-mach-tich-hop-ic": Bai16Content,
+  "bai-17-thuc-hanh-mach-phat-hien-dong-dien-xoay-chieu-trong-day-dan": Bai17Content,
+  "bai-18-gioi-thieu-ve-dien-tu-tuong-tu": Bai18Content,
+  "bai-19-khuech-dai-thuat-toan": Bai19Content,
+  "bai-20-thuc-hanh-mach-khuech-dai-dao": Bai20Content,
+  "bai-21-tin-hieu-so-va-cac-cong-logic-co-ban": Bai21Content,
+  "bai-22-mot-so-mach-xu-li-tin-hieu-trong-dien-tu-so": Bai22Content,
+  "bai-23-thuc-hanh-lap-rap-kiem-tra-mach-bao-chay-su-dung-cac-cong-logic-co-ban": Bai23Content,
+  "bai-24-khai-quat-ve-vi-dieu-khien": Bai24Content,
+  "bai-25-bo-mach-lap-trinh-vi-dieu-khien": Bai25Content,
+  "bai-26-thuc-hanh-lap-rap-kiem-tra-mach-tu-dong-dieu-chinh-cuong-do-sang-cua-led-theo-moi-truong-xung-quanh": Bai26Content,
 };
 
 export function generateStaticParams() {
