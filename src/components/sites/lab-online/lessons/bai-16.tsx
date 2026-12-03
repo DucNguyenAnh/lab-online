@@ -1,5 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
 import { MiniQuiz } from "@/components/sites/lab-online/games/mini-quiz";
+import { YoutubeEmbed } from "@/components/sites/lab-online/youtube-embed";
 import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
@@ -65,6 +66,12 @@ export function Bai16Content() {
           BY-SA 2.0).
         </figcaption>
       </figure>
+
+      <YoutubeEmbed
+        videoId="aJ23Owvgdyc"
+        title="Diode hoạt động như thế nào?"
+        caption="Diode hoạt động như thế nào? — cấu tạo, nguyên lí và ứng dụng (kênh Tri Thức Nhân Loại)."
+      />
 
       <SectionHeading>I — Diode</SectionHeading>
 
@@ -140,6 +147,12 @@ export function Bai16Content() {
           Đọc và cho biết ý nghĩa của các thông số kĩ thuật tương ứng với ba diode trong Bảng 16.2.
         </Callout>
       </div>
+
+      <YoutubeEmbed
+        videoId="5M6wclkmJ28"
+        title="Transistor hoạt động như thế nào?"
+        caption="Transistor hoạt động như thế nào? — cấu tạo, nguyên lí của bóng bán dẫn (kênh Tri Thức Nhân Loại)."
+      />
 
       <SectionHeading>II — Transistor lưỡng cực</SectionHeading>
 

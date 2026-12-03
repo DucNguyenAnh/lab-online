@@ -1,5 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
 import { ThreePhaseCalculator } from "@/components/sites/lab-online/games/three-phase-calculator";
+import { YoutubeEmbed } from "@/components/sites/lab-online/youtube-embed";
 import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
@@ -53,6 +54,12 @@ export function Bai3Content() {
           ba pha. Nguồn: Wikimedia Commons (Zureks, CC BY-SA 3.0).
         </figcaption>
       </figure>
+
+      <YoutubeEmbed
+        videoId="3lgZgpdz32o"
+        title="Mạch điện ba pha — cách nối hình sao, hình tam giác"
+        caption="Mạch điện ba pha — cách nối hình sao, hình tam giác và các thông số dây/pha (kênh En Dong)."
+      />
 
       <SectionHeading>I — Dòng điện xoay chiều ba pha</SectionHeading>
 

@@ -1,5 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
 import { OpAmpCalculator } from "@/components/sites/lab-online/games/op-amp-calculator";
+import { YoutubeEmbed } from "@/components/sites/lab-online/youtube-embed";
 import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
@@ -61,6 +62,12 @@ export function Bai19Content() {
           CC BY-SA 4.0).
         </figcaption>
       </figure>
+
+      <YoutubeEmbed
+        videoId="Ui-ZBmztSaQ"
+        title="Op-Amp — Cấu tạo, nguyên lí hoạt động"
+        caption="Op-Amp — Cấu tạo, nguyên lí hoạt động của IC khuếch đại thuật toán (kênh Phan Thanh Minh)."
+      />
 
       <SectionHeading>I — Giới thiệu chung</SectionHeading>
 

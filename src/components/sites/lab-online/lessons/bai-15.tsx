@@ -1,5 +1,6 @@
 import { Callout } from "@/components/sites/lab-online/callout";
 import { ResistorColorCode } from "@/components/sites/lab-online/games/resistor-color-code";
+import { YoutubeEmbed } from "@/components/sites/lab-online/youtube-embed";
 import { assetPath } from "@/lib/sites/lab-online/asset-path";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
@@ -64,6 +65,12 @@ export function Bai15Content() {
           Commons (Omegatron, CC BY-SA 3.0).
         </figcaption>
       </figure>
+
+      <YoutubeEmbed
+        videoId="kCp10v03Vso"
+        title="Điện trở, tụ điện, cuộn cảm — cấu tạo và công dụng"
+        caption="Điện trở, tụ điện, cuộn cảm — cấu tạo và công dụng của ba linh kiện thụ động cơ bản (kênh Hoàng Tùng)."
+      />
 
       <SectionHeading>I — Điện trở</SectionHeading>
 
